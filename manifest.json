@@ -1,0 +1,14 @@
+{
+  "name": "Listahan",
+  "short_name": "Listahan",
+  "description": "Bookkeeping for sari-sari stores. Works offline. Data stays on the phone.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
