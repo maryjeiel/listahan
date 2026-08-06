@@ -92,6 +92,12 @@ button{font-family:inherit}
 .th img{width:78px;height:78px;object-fit:cover;display:block;border:1px solid var(--gray);background:#fff;border-radius:2px}
 .th button{width:100%;min-height:32px;margin-top:3px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:12px;font-weight:700;border-radius:2px;cursor:pointer}
 
+.den{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--hair)}
+.den .d{flex:0 0 74px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;font-size:16px;text-align:right}
+.den input{flex:0 0 96px;min-height:46px;text-align:right;border:1px solid var(--gray);background:#fff;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;font-weight:600;padding:0 8px;border-radius:2px;color:var(--black)}
+.den .x{flex:1;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;color:var(--gray);text-align:right}
+.hero[role=button]{cursor:pointer}
+
 .modal{position:fixed;inset:0;background:rgba(26,24,21,.66);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.on{display:flex}
 .box{background:var(--paper);border-radius:3px;padding:16px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}
@@ -108,10 +114,10 @@ button{font-family:inherit}
 
 <!-- ============ STORE ============ -->
 <section id="s-store" class="on">
-  <div class="hero">
-    <div class="lbl">Cash on hand</div>
+  <div class="hero" id="cashHero" role="button" tabindex="0">
+    <div class="lbl">Cash on hand &#9662;</div>
     <div class="amt mono" id="hCash">&#8369;0</div>
-    <div class="sub" id="hCashSub">No cash counted yet</div>
+    <div class="sub" id="hCashSub">Tap here to count your cash</div>
   </div>
 
   <div class="r"><div class="n"><b>Sales today</b><s id="salesTodaySub"></s></div><div class="v mono gre" id="salesToday">&#8369;0</div></div>
@@ -133,7 +139,7 @@ button{font-family:inherit}
   <div id="dead"></div>
 
   <h2>Close the day</h2>
-  <div class="hint">Do this once at closing. Saving again on the same day replaces that day, it does not add a second one.</div>
+  <div class="hint">Do this once at closing. Sales is everything you sold today. For the cash, tap Cash on hand at the top and count it by bills, or type the total here. Saving again on the same day replaces that day, it does not add a second one.</div>
   <div class="fld"><label>Sales today<em>everything you sold today, cash and utang together</em></label><input class="mono num" id="fSales" type="number" inputmode="decimal" placeholder="0"></div>
   <div class="fld"><label>Cash counted in the box<em>count the coins and notes</em></label><input class="mono num" id="fCash" type="number" inputmode="decimal" placeholder="0"></div>
   <button class="btn go" id="saveDay">Save the day</button>
@@ -191,7 +197,7 @@ button{font-family:inherit}
   <h2>Receipt photos</h2>
   <div class="hint">Snap the receipt so you can check it later. Photos stay on this phone.</div>
   <button class="btn" id="camBtn">Take a photo</button>
-  <button class="btn gh" id="filePick">Choose from gallery</button>
+  <button class="btn gh" id="filePick">Pick a photo you already have</button>
   <input type="file" id="fileIn" accept="image/*" multiple class="hidden">
   <div class="thumbs" id="thumbs"></div>
   <div class="status" id="photoMsg"></div>
@@ -224,7 +230,7 @@ button{font-family:inherit}
 <!-- ============ NOTES ============ -->
 <section id="s-notes">
   <h2>Quick note</h2>
-  <div class="hint">Type it, or press the microphone and say it. Notes are reminders only, they do not change your numbers.</div>
+  <div class="hint">Type it, or press Speak it. If your browser will not listen, tap the note box and use the microphone key on your keyboard, next to the space bar. Notes are reminders only, they do not change your numbers.</div>
   <div class="fld"><label>Note</label><textarea id="noteText" placeholder="2 kilo bugas, 150"></textarea></div>
   <div class="fld"><label>Voice language</label><select id="voiceLang">
     <option value="fil-PH">Filipino</option>
@@ -249,6 +255,16 @@ button{font-family:inherit}
   <button data-t="utang"><i>&#9998;</i>Utang</button>
   <button data-t="notes"><i>&#9998;</i>Notes</button>
 </nav>
+
+<!-- cash count -->
+<div class="modal" id="mCash"><div class="box">
+  <h3>Count your cash</h3>
+  <p>Write how many pieces of each bill. It multiplies by itself. Put every peso you are counting as store money, even the old sales in your pocket.</p>
+  <div id="denomList"></div>
+  <div class="calc" id="denomTotal"></div>
+  <button class="btn go" id="denomSave">Save as cash on hand</button>
+  <button class="btn" id="denomClose">Cancel</button>
+</div></div>
 
 <!-- settings -->
 <div class="modal" id="mSettings"><div class="box">
@@ -421,8 +437,10 @@ function rStore(){
   var log=$('dayLog'); log.innerHTML='';
   D.days.slice().reverse().slice(0,14).forEach(function(x){
     if(editDay===x.date){ log.appendChild(dayEditor(x)); return; }
-    log.appendChild(rowEl(dshow(x.date),
-      'Sales '+P(x.sales)+'   \u00B7   cash in box '+P(x.cash),
+    var sub='Sales '+P(x.sales)+'   \u00B7   cash in box '+P(x.cash);
+    if(x.bills){ var parts=[]; DENOMS.forEach(function(d){ if(x.bills[d]) parts.push(x.bills[d]+'\u00D7'+d); });
+      if(parts.length) sub+='   \u00B7   '+parts.join('  '); }
+    log.appendChild(rowEl(dshow(x.date),sub,
       null,'',[
       {label:'Edit',fn:function(){ editDay=x.date; render(); }},
       {label:'Delete',danger:true,fn:function(){ if(confirm('Delete the record for '+dshow(x.date)+'?')){ D.days=D.days.filter(function(y){return y!==x;}); editDay=null; save(); } }}
@@ -486,7 +504,9 @@ function dayEditor(x){
   var s=fieldEl('Sales that day','',x.sales,'number');
   var c=fieldEl('Cash counted','',x.cash,'number');
   var ok=document.createElement('button'); ok.className='btn go'; ok.textContent='Save changes';
-  ok.onclick=function(){ x.sales=Number(s.input.value)||0; x.cash=Number(c.input.value)||0; editDay=null; save(); };
+  ok.onclick=function(){ x.sales=Number(s.input.value)||0;
+    var nc=Number(c.input.value)||0; if(nc!==x.cash) delete x.bills; x.cash=nc;
+    editDay=null; save(); };
   var no=document.createElement('button'); no.className='btn gh'; no.textContent='Cancel';
   no.onclick=function(){ editDay=null; render(); };
   d.appendChild(t); d.appendChild(s); d.appendChild(c); d.appendChild(ok); d.appendChild(no);
@@ -498,7 +518,7 @@ $('saveDay').onclick=function(){
   var d=today(), ex=D.days.filter(function(x){return x.date===d;})[0];
   if(!ex){ ex={date:d,sales:0,cash:0}; D.days.push(ex); }
   if(s!==null) ex.sales=s;
-  if(c!==null) ex.cash=c;
+  if(c!==null){ if(c!==ex.cash) delete ex.bills; ex.cash=c; }
   D.days.sort(function(a,b){return a.date<b.date?-1:1;});
   $('fSales').value=''; $('fCash').value='';
   note($('dayMsg'),'Saved. Sales '+P(ex.sales)+', cash '+P(ex.cash)+'.','ok'); save();
@@ -709,7 +729,7 @@ function drawThumbs(){
     d.appendChild(im); d.appendChild(x); box.appendChild(d);
   });
 }
-$('filePick').onclick=function(){ $('fileIn').click(); };
+$('filePick').onclick=function(){ $('fileIn').removeAttribute('capture'); $('fileIn').click(); };
 $('fileIn').onchange=function(e){
   var files=Array.prototype.slice.call(e.target.files); e.target.value='';
   if(!files.length) return;
@@ -722,8 +742,9 @@ $('fileIn').onchange=function(e){
 
 var camStream=null;
 $('camBtn').onclick=function(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    note($('photoMsg'),'This browser cannot open the camera. Use Choose from gallery instead.','err'); return; }
+  if(!secure||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    $('fileIn').setAttribute('capture','environment'); $('fileIn').click();
+    note($('photoMsg'),'Opening your phone camera app.',''); return; }
   $('mCamera').classList.add('on');
   note($('camMsg'),'Starting the camera...','');
   $('camMsg').innerHTML='<span class="spin"></span>Starting the camera...';
@@ -736,7 +757,11 @@ $('camBtn').onclick=function(){
                           .catch(function(){ note($('camMsg'),'Tap the picture once to start it.',''); }); };
       if(v.readyState>=1) go(); else v.onloadedmetadata=go;
     })
-    .catch(function(err){ closeCam(); note($('photoMsg'),camError(err),'err'); });
+    .catch(function(err){
+      closeCam();
+      $('fileIn').setAttribute('capture','environment'); $('fileIn').click();
+      note($('photoMsg'),camError(err)+' Opening your phone camera app instead.','');
+    });
 };
 function camError(err){
   var n=(err&&err.name)||'';
@@ -843,6 +868,53 @@ $('uCopy').onclick=function(){
   } else window.prompt('Copy this:',txt);
 };
 
+/* ---------- cash count by bills ---------- */
+var DENOMS=[1000,500,200,100,50,20,10,5,1];
+function denomTotal(){
+  return DENOMS.reduce(function(s,d){
+    var el=document.querySelector('#denomList input[data-den="'+d+'"]');
+    return s+d*(el?(Number(el.value)||0):0);
+  },0);
+}
+function openCashCount(){
+  var box=$('denomList'); box.innerHTML='';
+  var saved=(lastDay()&&lastDay().bills)||{};
+  DENOMS.forEach(function(d){
+    var row=document.createElement('div'); row.className='den';
+    var lab=document.createElement('div'); lab.className='d'; lab.textContent='\u20B1'+d.toLocaleString();
+    var inp=document.createElement('input'); inp.type='number'; inp.inputMode='numeric';
+    inp.placeholder='0'; inp.dataset.den=d; inp.setAttribute('aria-label','\u20B1'+d+' pieces');
+    if(saved[d]) inp.value=saved[d];
+    var x=document.createElement('div'); x.className='x'; x.textContent='';
+    inp.oninput=function(){
+      x.textContent=(Number(inp.value)||0)?('= '+P(d*(Number(inp.value)||0))):'';
+      $('denomTotal').innerHTML='Total counted: <b>'+P(denomTotal())+'</b>';
+    };
+    if(saved[d]) x.textContent='= '+P(d*saved[d]);
+    row.appendChild(lab); row.appendChild(inp); row.appendChild(x); box.appendChild(row);
+  });
+  $('denomTotal').innerHTML='Total counted: <b>'+P(denomTotal())+'</b>';
+  $('mCash').classList.add('on');
+  var first=box.querySelector('input'); if(first) first.focus();
+}
+$('cashHero').onclick=openCashCount;
+$('cashHero').onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCashCount(); } };
+$('denomClose').onclick=function(){ $('mCash').classList.remove('on'); };
+$('denomSave').onclick=function(){
+  var total=denomTotal(), bills={};
+  DENOMS.forEach(function(d){
+    var el=document.querySelector('#denomList input[data-den="'+d+'"]');
+    var n=Number(el&&el.value)||0; if(n) bills[d]=n;
+  });
+  var d=today(), ex=D.days.filter(function(x){return x.date===d;})[0];
+  if(!ex){ ex={date:d,sales:0,cash:0}; D.days.push(ex); }
+  ex.cash=total; ex.bills=bills;
+  D.days.sort(function(a,b){return a.date<b.date?-1:1;});
+  $('mCash').classList.remove('on');
+  note($('dayMsg'),'Cash on hand is now '+P(total)+'.','ok');
+  save();
+};
+
 /* ---------- notes and voice ---------- */
 $('saveNote').onclick=function(){
   var t=$('noteText').value.trim();
@@ -859,35 +931,20 @@ function rNotes(){
   if(!box.children.length) box.innerHTML='<div class="empty">Nothing yet.</div>';
 }
 
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, listening=false, micOff='';
-function disableMic(reason){
-  micOff=reason; $('micBtn').disabled=true;
-  $('micBtn').textContent='Voice not available on this device';
-  $('noteMsg').className='status'; $('noteMsg').textContent=reason;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, listening=false;
+var secure=(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
+
+/* Every Android keyboard has its own microphone key. It handles more languages
+   than the browser does and it works from a downloaded file. That is the
+   fallback whenever the browser engine is not available. */
+function keyboardFallback(lead){
+  var t=$('noteText'); t.focus();
+  note($('noteMsg'),(lead?lead+' ':'')+'Use the microphone key on your keyboard instead. Tap the note box, then tap the microphone next to the space bar and talk.','err');
 }
-(function micCheck(){
-  if(!SR){ disableMic('This browser has no voice typing. Chrome on Android has it. You can still type the note.'); return; }
-  if(location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){
-    disableMic('Voice only works from a web address. Open the app from your github.io link, then it will switch on.'); return; }
-  if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices){
-    navigator.mediaDevices.enumerateDevices().then(function(list){
-      if(!list.some(function(d){return d.kind==='audioinput';}))
-        disableMic('No microphone on this device. Type the note instead.');
-    }).catch(function(){});
-  }
-  try{
-    if(navigator.permissions&&navigator.permissions.query){
-      navigator.permissions.query({name:'microphone'}).then(function(st){
-        if(st.state==='denied')
-          disableMic('The microphone is blocked for this site. Tap the lock icon next to the web address and allow Microphone.');
-        st.onchange=function(){ if(st.state!=='denied'&&micOff){ micOff=''; $('micBtn').disabled=false; $('micBtn').textContent='Speak it'; $('noteMsg').textContent=''; } };
-      }).catch(function(){});
-    }
-  }catch(e){}
-})();
 $('micBtn').onclick=function(){
-  if(micOff){ note($('noteMsg'),micOff,'err'); return; }
   if(listening&&rec){ rec.stop(); return; }
+  if(!SR){ keyboardFallback('This browser has no voice typing.'); return; }
+  if(!secure){ keyboardFallback('Voice typing needs the app opened from your github.io link, not from a downloaded file.'); return; }
   rec=new SR(); rec.lang=$('voiceLang').value; rec.interimResults=true; rec.continuous=false;
   var heard='', failed=false;
   rec.onstart=function(){ listening=true; $('micBtn').textContent='Stop listening';
@@ -900,29 +957,27 @@ $('micBtn').onclick=function(){
   };
   rec.onerror=function(e){
     failed=true; listening=false; $('micBtn').textContent='Speak it';
-    note($('noteMsg'),micError(e.error),'err');
     if(e.error==='not-allowed'||e.error==='service-not-allowed')
-      disableMic('The microphone is blocked for this site. Tap the lock icon next to the web address and allow Microphone.');
-    if(e.error==='audio-capture') disableMic('No microphone on this device. Type the note instead.');
+      keyboardFallback('The microphone is blocked for this site. Tap the lock icon next to the web address and allow Microphone, or skip it:');
+    else if(e.error==='audio-capture')
+      keyboardFallback('No microphone found here.');
+    else if(e.error==='network')
+      keyboardFallback('Voice typing needs a signal.');
+    else if(e.error==='language-not-supported')
+      keyboardFallback('That language is not available in this browser.');
+    else if(e.error==='no-speech')
+      note($('noteMsg'),'Nothing was heard. Press Speak it and talk closer to the phone.','err');
+    else if(e.error!=='aborted')
+      keyboardFallback('Voice stopped.');
   };
   rec.onend=function(){
-    listening=false; if(!micOff) $('micBtn').textContent='Speak it';
+    listening=false; $('micBtn').textContent='Speak it';
     if(failed) return;
     if($('noteText').value.trim()) note($('noteMsg'),'Check the words, then press Save note.','ok');
     else note($('noteMsg'),'Nothing was heard. Press Speak it and talk closer to the phone.','err');
   };
-  try{ rec.start(); }catch(err){ note($('noteMsg'),'Could not start the microphone. Try again.','err'); }
+  try{ rec.start(); }catch(err){ keyboardFallback('Could not start the microphone.'); }
 };
-function micError(code){
-  if(code==='not-allowed'||code==='service-not-allowed')
-    return 'The microphone is blocked. Tap the lock icon next to the web address, allow Microphone, then press Speak it again.';
-  if(code==='audio-capture') return 'No microphone found on this device. Type the note instead.';
-  if(code==='no-speech') return 'Nothing was heard. Press Speak it and talk closer to the phone.';
-  if(code==='network') return 'Voice typing needs a signal. Type the note instead.';
-  if(code==='aborted') return 'Voice stopped.';
-  if(code==='language-not-supported') return 'That language is not available here. Choose English and try again.';
-  return 'Voice stopped. You can type the note instead.';
-}
 
 /* ---------- settings ---------- */
 $('gear').onclick=function(){ $('mSettings').classList.add('on'); };
