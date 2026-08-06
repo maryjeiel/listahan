@@ -115,9 +115,9 @@ button{font-family:inherit}
 <!-- ============ STORE ============ -->
 <section id="s-store" class="on">
   <div class="hero" id="cashHero" role="button" tabindex="0">
-    <div class="lbl">Cash on hand &#9662;</div>
+    <div class="lbl">Money on hand &#9662;</div>
     <div class="amt mono" id="hCash">&#8369;0</div>
-    <div class="sub" id="hCashSub">Tap here to count your cash</div>
+    <div class="sub" id="hCashSub">Tap here to count your money</div>
   </div>
 
   <div class="r"><div class="n"><b>Sales today</b><s id="salesTodaySub"></s></div><div class="v mono gre" id="salesToday">&#8369;0</div></div>
@@ -139,9 +139,9 @@ button{font-family:inherit}
   <div id="dead"></div>
 
   <h2>Close the day</h2>
-  <div class="hint">Do this once at closing. Sales is everything you sold today. For the cash, tap Cash on hand at the top and count it by bills, or type the total here. Saving again on the same day replaces that day, it does not add a second one.</div>
+  <div class="hint">Do this once at closing. Sales is everything you sold today. For the money, tap Money on hand at the top and count bills and apps together, or type the total here.  Saving again on the same day replaces that day, it does not add a second one.</div>
   <div class="fld"><label>Sales today<em>everything you sold today, cash and utang together</em></label><input class="mono num" id="fSales" type="number" inputmode="decimal" placeholder="0"></div>
-  <div class="fld"><label>Cash counted in the box<em>count the coins and notes</em></label><input class="mono num" id="fCash" type="number" inputmode="decimal" placeholder="0"></div>
+  <div class="fld"><label>Money counted<em>bills plus GCash and the other apps, if you are not using the counter</em></label><input class="mono num" id="fCash" type="number" inputmode="decimal" placeholder="0"></div>
   <button class="btn go" id="saveDay">Save the day</button>
   <div class="status" id="dayMsg"></div>
 
@@ -258,11 +258,13 @@ button{font-family:inherit}
 
 <!-- cash count -->
 <div class="modal" id="mCash"><div class="box">
-  <h3>Count your cash</h3>
-  <p>Write how many pieces of each bill. It multiplies by itself. Put every peso you are counting as store money, even the old sales in your pocket.</p>
+  <h3>Count your money</h3>
+  <p>Bills first, then what is in each app. It adds itself. Put every peso you are counting as store money, even the old sales in your pocket.</p>
   <div id="denomList"></div>
+  <h3 style="margin-top:14px">In your apps</h3>
+  <div id="walletList"></div>
   <div class="calc" id="denomTotal"></div>
-  <button class="btn go" id="denomSave">Save as cash on hand</button>
+  <button class="btn go" id="denomSave">Save as money on hand</button>
   <button class="btn" id="denomClose">Cancel</button>
 </div></div>
 
@@ -417,9 +419,12 @@ function render(){ rStore(); rProducts(); rCount(); rBuys(); rUtang(); rNotes();
 function rStore(){
   var ld=lastDay(), pd=prevDay();
   $('hCash').textContent=P(cashNow());
+  var split='';
+  if(ld&&ld.wallets&&walletsTotal(ld.wallets)>0)
+    split=P(billsTotal(ld.bills))+' cash, '+P(walletsTotal(ld.wallets))+' in apps. ';
   $('hCashSub').textContent= ld
-    ? ('Counted '+dshow(ld.date)+(pd&&pd.cash!=null?'.  Before that '+P(pd.cash)+' on '+dshow(pd.date):''))
-    : 'No cash counted yet';
+    ? (split+'Counted '+dshow(ld.date)+(pd&&pd.cash!=null?'. Before that '+P(pd.cash)+' on '+dshow(pd.date):''))
+    : 'Tap here to count your money';
   $('salesToday').textContent=P(salesOn(today()));
   $('salesTodaySub').textContent= D.days.some(function(x){return x.date===today();}) ? 'Saved today' : 'Not saved yet today';
   $('salesMonth').textContent=P(salesMonth());
@@ -437,9 +442,11 @@ function rStore(){
   var log=$('dayLog'); log.innerHTML='';
   D.days.slice().reverse().slice(0,14).forEach(function(x){
     if(editDay===x.date){ log.appendChild(dayEditor(x)); return; }
-    var sub='Sales '+P(x.sales)+'   \u00B7   cash in box '+P(x.cash);
+    var sub='Sales '+P(x.sales)+'   \u00B7   money '+P(x.cash);
     if(x.bills){ var parts=[]; DENOMS.forEach(function(d){ if(x.bills[d]) parts.push(x.bills[d]+'\u00D7'+d); });
       if(parts.length) sub+='   \u00B7   '+parts.join('  '); }
+    if(x.wallets){ var wp=[]; WALLETS.forEach(function(w){ if(x.wallets[w]) wp.push(w+' '+P(x.wallets[w])); });
+      if(wp.length) sub+='   \u00B7   '+wp.join('  '); }
     log.appendChild(rowEl(dshow(x.date),sub,
       null,'',[
       {label:'Edit',fn:function(){ editDay=x.date; render(); }},
@@ -505,7 +512,7 @@ function dayEditor(x){
   var c=fieldEl('Cash counted','',x.cash,'number');
   var ok=document.createElement('button'); ok.className='btn go'; ok.textContent='Save changes';
   ok.onclick=function(){ x.sales=Number(s.input.value)||0;
-    var nc=Number(c.input.value)||0; if(nc!==x.cash) delete x.bills; x.cash=nc;
+    var nc=Number(c.input.value)||0; if(nc!==x.cash){ delete x.bills; delete x.wallets; } x.cash=nc;
     editDay=null; save(); };
   var no=document.createElement('button'); no.className='btn gh'; no.textContent='Cancel';
   no.onclick=function(){ editDay=null; render(); };
@@ -518,7 +525,7 @@ $('saveDay').onclick=function(){
   var d=today(), ex=D.days.filter(function(x){return x.date===d;})[0];
   if(!ex){ ex={date:d,sales:0,cash:0}; D.days.push(ex); }
   if(s!==null) ex.sales=s;
-  if(c!==null){ if(c!==ex.cash) delete ex.bills; ex.cash=c; }
+  if(c!==null){ if(c!==ex.cash){ delete ex.bills; delete ex.wallets; } ex.cash=c; }
   D.days.sort(function(a,b){return a.date<b.date?-1:1;});
   $('fSales').value=''; $('fCash').value='';
   note($('dayMsg'),'Saved. Sales '+P(ex.sales)+', cash '+P(ex.cash)+'.','ok'); save();
@@ -868,32 +875,53 @@ $('uCopy').onclick=function(){
   } else window.prompt('Copy this:',txt);
 };
 
-/* ---------- cash count by bills ---------- */
+/* ---------- cash count by bills and wallets ---------- */
 var DENOMS=[1000,500,200,100,50,20,10,5,1];
+var WALLETS=['GCash','Maya','GoTyme','Wise'];
 function denomTotal(){
-  return DENOMS.reduce(function(s,d){
+  var s=DENOMS.reduce(function(t,d){
     var el=document.querySelector('#denomList input[data-den="'+d+'"]');
-    return s+d*(el?(Number(el.value)||0):0);
+    return t+d*(el?(Number(el.value)||0):0);
   },0);
+  WALLETS.forEach(function(w){
+    var el=document.querySelector('#walletList input[data-wal="'+w+'"]');
+    s+=el?(Number(el.value)||0):0;
+  });
+  return s;
 }
+function billsTotal(bills){ return DENOMS.reduce(function(s,d){return s+d*(bills&&bills[d]||0);},0); }
+function walletsTotal(w){ return WALLETS.reduce(function(s,k){return s+(w&&Number(w[k])||0);},0); }
 function openCashCount(){
   var box=$('denomList'); box.innerHTML='';
-  var saved=(lastDay()&&lastDay().bills)||{};
+  var last=lastDay()||{};
+  var saved=last.bills||{}, savedW=last.wallets||{};
+  var upd=function(){ $('denomTotal').innerHTML='Total counted: <b>'+P(denomTotal())+'</b>'; };
   DENOMS.forEach(function(d){
     var row=document.createElement('div'); row.className='den';
     var lab=document.createElement('div'); lab.className='d'; lab.textContent='\u20B1'+d.toLocaleString();
     var inp=document.createElement('input'); inp.type='number'; inp.inputMode='numeric';
     inp.placeholder='0'; inp.dataset.den=d; inp.setAttribute('aria-label','\u20B1'+d+' pieces');
     if(saved[d]) inp.value=saved[d];
-    var x=document.createElement('div'); x.className='x'; x.textContent='';
+    var x=document.createElement('div'); x.className='x';
+    x.textContent=saved[d]?('= '+P(d*saved[d])):'';
     inp.oninput=function(){
       x.textContent=(Number(inp.value)||0)?('= '+P(d*(Number(inp.value)||0))):'';
-      $('denomTotal').innerHTML='Total counted: <b>'+P(denomTotal())+'</b>';
+      upd();
     };
-    if(saved[d]) x.textContent='= '+P(d*saved[d]);
     row.appendChild(lab); row.appendChild(inp); row.appendChild(x); box.appendChild(row);
   });
-  $('denomTotal').innerHTML='Total counted: <b>'+P(denomTotal())+'</b>';
+  var wbox=$('walletList'); wbox.innerHTML='';
+  WALLETS.forEach(function(w){
+    var row=document.createElement('div'); row.className='den';
+    var lab=document.createElement('div'); lab.className='d'; lab.style.flexBasis='90px'; lab.style.fontFamily='inherit'; lab.style.fontSize='14px'; lab.textContent=w;
+    var inp=document.createElement('input'); inp.type='number'; inp.inputMode='decimal';
+    inp.placeholder='0'; inp.dataset.wal=w; inp.style.flex='1'; inp.setAttribute('aria-label',w+' balance');
+    if(savedW[w]) inp.value=savedW[w];
+    var x=document.createElement('div'); x.className='x'; x.style.flex='0 0 20px'; x.textContent='';
+    inp.oninput=upd;
+    row.appendChild(lab); row.appendChild(inp); row.appendChild(x); wbox.appendChild(row);
+  });
+  upd();
   $('mCash').classList.add('on');
   var first=box.querySelector('input'); if(first) first.focus();
 }
@@ -901,17 +929,23 @@ $('cashHero').onclick=openCashCount;
 $('cashHero').onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCashCount(); } };
 $('denomClose').onclick=function(){ $('mCash').classList.remove('on'); };
 $('denomSave').onclick=function(){
-  var total=denomTotal(), bills={};
+  var bills={}, wallets={};
   DENOMS.forEach(function(d){
     var el=document.querySelector('#denomList input[data-den="'+d+'"]');
     var n=Number(el&&el.value)||0; if(n) bills[d]=n;
   });
+  WALLETS.forEach(function(w){
+    var el=document.querySelector('#walletList input[data-wal="'+w+'"]');
+    var n=Number(el&&el.value)||0; if(n) wallets[w]=n;
+  });
+  var total=billsTotal(bills)+walletsTotal(wallets);
   var d=today(), ex=D.days.filter(function(x){return x.date===d;})[0];
   if(!ex){ ex={date:d,sales:0,cash:0}; D.days.push(ex); }
-  ex.cash=total; ex.bills=bills;
+  ex.cash=total; ex.bills=bills; ex.wallets=wallets;
   D.days.sort(function(a,b){return a.date<b.date?-1:1;});
   $('mCash').classList.remove('on');
-  note($('dayMsg'),'Cash on hand is now '+P(total)+'.','ok');
+  note($('dayMsg'),'Money on hand is now '+P(total)+
+    (walletsTotal(wallets)?' ('+P(billsTotal(bills))+' cash, '+P(walletsTotal(wallets))+' in apps).':'.'),'ok');
   save();
 };
 
