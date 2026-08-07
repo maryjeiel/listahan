@@ -42,6 +42,10 @@ h2:first-of-type{margin-top:6px;padding-top:0;border-top:0}
 .fld input,.fld select,.fld textarea{width:100%;min-height:48px;border:1px solid var(--gray);background:#fff;color:var(--black);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;padding:0 10px;border-radius:2px}
 .fld textarea{min-height:84px;padding:9px 10px;line-height:1.4;font-size:15px}
 .fld select{padding:0 8px}
+.mrow{display:flex;gap:6px;align-items:stretch}
+.mrow input{flex:1 1 auto;min-width:0;width:auto}
+button.mic{flex:0 0 58px;min-height:48px;border:1px solid var(--gray);background:#fff;color:var(--gray);border-radius:2px;font-size:11px;font-weight:800;letter-spacing:.08em;cursor:pointer}
+button.mic.live{background:var(--ink);border-color:var(--ink);color:#fff}
 input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield}
 
@@ -71,7 +75,13 @@ button{font-family:inherit}
 .r .n s{display:block;text-decoration:none;font-size:12.5px;color:var(--gray);line-height:1.45;margin-top:2px;white-space:normal}
 .r .v{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;font-size:16px;flex:0 0 auto;text-align:right}
 .r .v.red{color:var(--ink)} .r .v.gre{color:var(--green)}
-.r .acts{display:flex;gap:5px;flex:0 0 auto}
+.r .acts{display:flex;gap:5px;flex:0 0 auto;position:relative}
+.acts button.dots{min-height:40px;padding:0 12px;font-size:19px;line-height:1;letter-spacing:0}
+.acts .menu{display:none;position:absolute;right:0;top:44px;z-index:60;background:#fff;border:1px solid var(--black);border-radius:2px;min-width:150px;box-shadow:0 8px 24px rgba(26,24,21,.20)}
+.acts .menu.on{display:block}
+.acts .menu button{display:block;width:100%;text-align:left;min-height:46px;padding:0 14px;border:none;border-bottom:1px solid var(--hair);background:none;color:var(--black);font-size:14px;font-weight:700;cursor:pointer}
+.acts .menu button:last-child{border-bottom:none}
+.acts .menu button.del{color:var(--ink)}
 .r .acts button{min-height:40px;padding:0 10px;border:1px solid var(--gray);background:none;color:var(--gray);font-size:12px;font-weight:700;border-radius:2px;cursor:pointer}
 .r .acts button.del{color:var(--ink);border-color:var(--ink)}
 .r.small .n b{font-size:15px}
@@ -140,7 +150,7 @@ button{font-family:inherit}
 
   <h2>Close the day</h2>
   <div class="hint">Do this once at closing. Sales is everything you sold today. For the money, tap Money on hand at the top and count bills and apps together, or type the total here.  Saving again on the same day replaces that day, it does not add a second one.</div>
-  <div class="fld"><label>Sales today<em>everything you sold today, cash and utang together</em></label><input class="mono num" id="fSales" type="number" inputmode="decimal" placeholder="0"></div>
+  <div class="fld"><label>Sales today<em>everything you sold today, cash and utang together</em></label><div class="mrow"><input class="mono num" id="fSales" type="number" inputmode="decimal" placeholder="0"><button type="button" class="mic" data-mic="fSales" data-msg="dayMsg" data-num="1">MIC</button></div></div>
   <div class="fld"><label>Money counted<em>bills plus GCash and the other apps, if you are not using the counter</em></label><input class="mono num" id="fCash" type="number" inputmode="decimal" placeholder="0"></div>
   <button class="btn go" id="saveDay">Save the day</button>
   <div class="status" id="dayMsg"></div>
@@ -154,7 +164,7 @@ button{font-family:inherit}
   <h2>Add product</h2>
   <div class="hint">Enter it the way you buy it. One ream of New Berlin is 200 sticks, so pieces is 200 and total cost is what you paid for the whole ream.</div>
 
-  <div class="fld"><label>Product name</label><input id="pName" placeholder="New Berlin" autocomplete="off"></div>
+  <div class="fld"><label>Product name</label><div class="mrow"><input id="pName" placeholder="New Berlin" autocomplete="off"><button type="button" class="mic" data-mic="pName" data-msg="prodMsg">MIC</button></div></div>
   <div class="fld"><label>How many pieces in one buy<em>200 sticks in one ream</em></label><input class="mono num" id="pQty" type="number" inputmode="numeric" placeholder="200"></div>
   <div class="fld"><label>What you call one piece<em>stick, pack, kilo, bottle</em></label><input id="pUnit" placeholder="stick" autocomplete="off"></div>
   <div class="fld"><label>Total cost<em>what you paid for the whole buy</em></label><input class="mono num" id="pCost" type="number" inputmode="decimal" placeholder="390"></div>
@@ -187,7 +197,7 @@ button{font-family:inherit}
 
   <h2>Add purchase</h2>
   <div class="hint">What you bought from the supplier today.</div>
-  <div class="fld"><label>Product</label><input id="bName" placeholder="New Berlin" autocomplete="off" list="itemlist"><datalist id="itemlist"></datalist></div>
+  <div class="fld"><label>Product</label><div class="mrow"><input id="bName" placeholder="New Berlin" autocomplete="off" list="itemlist"><button type="button" class="mic" data-mic="bName" data-msg="buyMsg">MIC</button></div><datalist id="itemlist"></datalist></div>
   <div class="fld"><label>How many pieces you bought<em>200 sticks in one ream</em></label><input class="mono num" id="bQty" type="number" inputmode="numeric" placeholder="200"></div>
   <div class="fld"><label>Total cost you paid<em>the whole amount, not the price of one piece</em></label><input class="mono num" id="bCost" type="number" inputmode="decimal" placeholder="390"></div>
   <div class="calc" id="bCalc"></div>
@@ -215,9 +225,9 @@ button{font-family:inherit}
   </div>
 
   <h2>Write in the utang book</h2>
-  <div class="fld"><label>Name</label><input id="uName" placeholder="MARIA" autocomplete="off" list="utanglist"><datalist id="utanglist"></datalist></div>
-  <div class="fld"><label>What they took<em>leave empty for a payment</em></label><input id="uItem" placeholder="Kopiko, 3 sticks" autocomplete="off"></div>
-  <div class="fld"><label>Amount</label><input class="mono num" id="uAmt" type="number" inputmode="decimal" placeholder="0"></div>
+  <div class="fld"><label>Name</label><div class="mrow"><input id="uName" placeholder="MARIA" autocomplete="off" list="utanglist"><button type="button" class="mic" data-mic="uName" data-msg="uMsg">MIC</button></div><datalist id="utanglist"></datalist></div>
+  <div class="fld"><label>What they took<em>leave empty for a payment</em></label><div class="mrow"><input id="uItem" placeholder="Kopiko, 3 sticks" autocomplete="off"><button type="button" class="mic" data-mic="uItem" data-msg="uMsg">MIC</button></div></div>
+  <div class="fld"><label>Amount</label><div class="mrow"><input class="mono num" id="uAmt" type="number" inputmode="decimal" placeholder="0"><button type="button" class="mic" data-mic="uAmt" data-msg="uMsg" data-num="1">MIC</button></div></div>
   <button class="btn go" id="uCharge">Add to their utang</button>
   <button class="btn" id="uPay">They paid this amount</button>
   <div class="status" id="uMsg"></div>
@@ -227,33 +237,15 @@ button{font-family:inherit}
   <button class="btn gh" id="uCopy">Copy the list to send</button>
 </section>
 
-<!-- ============ NOTES ============ -->
-<section id="s-notes">
-  <h2>Quick note</h2>
-  <div class="hint">Type it, or press Speak it. If your browser will not listen, tap the note box and use the microphone key on your keyboard, next to the space bar. Notes are reminders only, they do not change your numbers.</div>
-  <div class="fld"><label>Note</label><textarea id="noteText" placeholder="2 kilo bugas, 150"></textarea></div>
-  <div class="fld"><label>Voice language</label><select id="voiceLang">
-    <option value="fil-PH">Filipino</option>
-    <option value="tl-PH">Tagalog</option>
-    <option value="en-PH">English</option>
-  </select></div>
-  <button class="btn" id="micBtn">Speak it</button>
-  <button class="btn go" id="saveNote">Save note</button>
-  <div class="status" id="noteMsg"></div>
-
-  <h2>Recent notes</h2>
-  <div id="noteList"></div>
-</section>
 
 </div>
 
 <nav>
   <button data-t="store" class="on"><i>&#8369;</i>Store</button>
   <button data-t="products"><i>&#9636;</i>Products</button>
-  <button data-t="count"><i>&#9707;</i>Count</button>
+  <button data-t="count"><i>&#9707;</i>Inventory</button>
   <button data-t="buys"><i>&#8681;</i>Buy</button>
   <button data-t="utang"><i>&#9998;</i>Utang</button>
-  <button data-t="notes"><i>&#9998;</i>Notes</button>
 </nav>
 
 <!-- cash count -->
@@ -273,6 +265,15 @@ button{font-family:inherit}
   <h3>Settings</h3>
   <p>Everything is stored on this phone only. Nothing is sent anywhere.</p>
   <div class="fld"><label>Store name</label><input id="storeName" placeholder="optional"></div>
+  <div class="fld"><label>Voice language<em>what the MIC buttons listen for</em></label><select id="voiceLang">
+    <option value="fil-PH">Filipino</option>
+    <option value="tl-PH">Tagalog</option>
+    <option value="ceb-PH">Cebuano</option>
+    <option value="en-PH">English (Philippines)</option>
+    <option value="en-US">English (US)</option>
+    <option value="id-ID">Bahasa Indonesia</option>
+    <option value="hi-IN">Hindi</option>
+  </select></div>
   <button class="btn gh" id="backup">Download a backup</button>
   <button class="btn gh" id="restore">Restore from a backup</button>
   <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
@@ -323,7 +324,7 @@ document.addEventListener('keydown',function(e){
 /* product {id,name,unit,qty,cost,price}  qty = pieces in one buy, cost = total for that buy, price = per piece
    day     {date,sales,cash}
    utang   {id,name,lines:[{date,item,amount}]}   amount positive = took goods, negative = paid          */
-var D={products:[],counts:[],buys:[],days:[],utang:[],notes:[],photos:[],store:''};
+var D={products:[],counts:[],buys:[],days:[],utang:[],notes:[],photos:[],store:'',voiceLang:''};
 var editProd=null, editDay=null, editUtang=null, openUtang=null;
 
 function unitCost(p){ var q=Number(p.qty)||0; return q>0?(Number(p.cost)||0)/q:0; }
@@ -398,12 +399,26 @@ function rowEl(title,sub,val,cls,acts,small){
   n.innerHTML='<b>'+esc(title)+'</b>'+(sub?'<s>'+esc(sub)+'</s>':'');
   r.appendChild(n);
   if(val!=null){ var v=document.createElement('div'); v.className='v mono '+(cls||''); v.textContent=val; r.appendChild(v); }
-  if(acts&&acts.length){ var a=document.createElement('div'); a.className='acts';
-    acts.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.textContent=x.label;
+  if(acts&&acts.length){
+    var a=document.createElement('div'); a.className='acts';
+    var inline=acts.filter(function(x){return x.keep;}), hidden=acts.filter(function(x){return !x.keep;});
+    inline.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.textContent=x.label;
       if(x.danger) b.className='del'; b.onclick=x.fn; a.appendChild(b); });
+    if(hidden.length){
+      var dots=document.createElement('button'); dots.type='button'; dots.className='dots';
+      dots.setAttribute('aria-label','More'); dots.innerHTML='&#8942;';
+      var menu=document.createElement('div'); menu.className='menu';
+      hidden.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.textContent=x.label;
+        if(x.danger) b.className='del';
+        b.onclick=function(e){ e.stopPropagation(); closeMenus(); x.fn(); }; menu.appendChild(b); });
+      dots.onclick=function(e){ e.stopPropagation(); var was=menu.classList.contains('on'); closeMenus(); if(!was) menu.classList.add('on'); };
+      a.appendChild(dots); a.appendChild(menu);
+    }
     r.appendChild(a); }
   return r;
 }
+function closeMenus(){ Array.prototype.forEach.call(document.querySelectorAll('.acts .menu.on'),function(m){ m.classList.remove('on'); }); }
+document.addEventListener('click',closeMenus);
 function fieldEl(label,hint,value,type){
   var d=document.createElement('div'); d.className='fld';
   var l=document.createElement('label'); l.innerHTML=esc(label)+(hint?'<em>'+esc(hint)+'</em>':'');
@@ -413,7 +428,7 @@ function fieldEl(label,hint,value,type){
 }
 
 /* ==================== render ==================== */
-function render(){ rStore(); rProducts(); rCount(); rBuys(); rUtang(); rNotes(); }
+function render(){ rStore(); rProducts(); rCount(); rBuys(); rUtang(); }
 
 /* ---------- store ---------- */
 function rStore(){
@@ -827,7 +842,7 @@ function rUtang(){
     var bal=utangOf(u), last=(u.lines||[]).length?u.lines[u.lines.length-1]:null;
     box.appendChild(rowEl(u.name, last?('last '+dshow(last.date)+'   \u00B7   '+u.lines.length+' lines'):'no lines yet',
       P(bal), bal>0?'red':'gre',[
-      {label:(openUtang===u.id?'Close':'Open'),fn:function(){ openUtang=(openUtang===u.id?null:u.id); render(); }},
+      {label:(openUtang===u.id?'Close':'Open'),keep:true,fn:function(){ openUtang=(openUtang===u.id?null:u.id); render(); }},
       {label:'Edit',fn:function(){ editUtang=u.id; render(); }},
       {label:'Delete',danger:true,fn:function(){ if(confirm('Remove '+u.name+' from the app? Your paper book is not affected.')){ D.utang=D.utang.filter(function(x){return x.id!==u.id;}); openUtang=null; save(); } }}
     ]));
@@ -950,73 +965,69 @@ $('denomSave').onclick=function(){
 };
 
 /* ---------- notes and voice ---------- */
-$('saveNote').onclick=function(){
-  var t=$('noteText').value.trim();
-  if(!t){ note($('noteMsg'),'Write or say something first.','err'); return; }
-  D.notes.push({date:today(),text:t}); $('noteText').value='';
-  note($('noteMsg'),'Note saved.','ok'); save();
-};
-function rNotes(){
-  var box=$('noteList'); box.innerHTML='';
-  D.notes.slice().reverse().slice(0,12).forEach(function(x){
-    box.appendChild(rowEl(x.text,dshow(x.date),null,'',[
-      {label:'Delete',danger:true,fn:function(){ if(confirm('Delete this note?')){ D.notes=D.notes.filter(function(y){return y!==x;}); save(); } }}],true));
-  });
-  if(!box.children.length) box.innerHTML='<div class="empty">Nothing yet.</div>';
-}
-
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, listening=false;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, micNow=null;
 var secure=(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
 
 /* Every Android keyboard has its own microphone key. It handles more languages
    than the browser does and it works from a downloaded file. That is the
    fallback whenever the browser engine is not available. */
-function keyboardFallback(lead){
-  var t=$('noteText'); t.focus();
-  note($('noteMsg'),(lead?lead+' ':'')+'Use the microphone key on your keyboard instead. Tap the note box, then tap the microphone next to the space bar and talk.','err');
+function keyboardFallback(input,msgId,lead){
+  if(input) input.focus();
+  note($(msgId),(lead?lead+' ':'')+'Use the microphone key on your keyboard instead. Tap the box, then tap the microphone next to the space bar and talk.','err');
 }
-$('micBtn').onclick=function(){
-  if(listening&&rec){ rec.stop(); return; }
-  if(!SR){ keyboardFallback('This browser has no voice typing.'); return; }
-  if(!secure){ keyboardFallback('Voice typing needs the app opened from your github.io link, not from a downloaded file.'); return; }
-  rec=new SR(); rec.lang=$('voiceLang').value; rec.interimResults=true; rec.continuous=false;
+function voiceLang(){ var s=$('voiceLang'); return (s&&s.value)||'fil-PH'; }
+function firstNumber(t){ var m=String(t).replace(/,/g,'').match(/-?\d+(?:\.\d+)?/); return m?m[0]:''; }
+
+function startMic(btn){
+  var input=$(btn.dataset.mic), msgId=btn.dataset.msg, isNum=(btn.dataset.num==='1');
+  if(micNow&&rec){ rec.stop(); return; }
+  if(!SR){ keyboardFallback(input,msgId,'This browser has no voice typing.'); return; }
+  if(!secure){ keyboardFallback(input,msgId,'Voice typing needs the app opened from your github.io link, not from a downloaded file.'); return; }
+  rec=new SR(); rec.lang=voiceLang(); rec.interimResults=true; rec.continuous=false;
   var heard='', failed=false;
-  rec.onstart=function(){ listening=true; $('micBtn').textContent='Stop listening';
-    $('noteMsg').className='status'; $('noteMsg').innerHTML='<span class="spin"></span>Listening. Speak now.'; };
+  micNow=btn;
+  rec.onstart=function(){ btn.classList.add('live'); btn.textContent='STOP';
+    $(msgId).className='status'; $(msgId).innerHTML='<span class="spin"></span>Listening. Speak now.'; };
   rec.onresult=function(e){
     var interim='';
     for(var i=e.resultIndex;i<e.results.length;i++){
       if(e.results[i].isFinal) heard+=e.results[i][0].transcript; else interim+=e.results[i][0].transcript; }
-    $('noteText').value=(heard+interim).trim();
+    var txt=(heard+interim).trim();
+    input.value=isNum?firstNumber(txt):txt;
+    input.dispatchEvent(new Event('input',{bubbles:true}));
   };
   rec.onerror=function(e){
-    failed=true; listening=false; $('micBtn').textContent='Speak it';
+    failed=true;
     if(e.error==='not-allowed'||e.error==='service-not-allowed')
-      keyboardFallback('The microphone is blocked for this site. Tap the lock icon next to the web address and allow Microphone, or skip it:');
+      keyboardFallback(input,msgId,'The microphone is blocked for this site. Tap the lock icon next to the web address and allow Microphone, or skip it:');
     else if(e.error==='audio-capture')
-      keyboardFallback('No microphone found here.');
+      keyboardFallback(input,msgId,'No microphone found here.');
     else if(e.error==='network')
-      keyboardFallback('Voice typing needs a signal.');
+      keyboardFallback(input,msgId,'Voice typing needs a signal. It does not work offline.');
     else if(e.error==='language-not-supported')
-      keyboardFallback('That language is not available in this browser.');
+      keyboardFallback(input,msgId,'That language is not available in this browser. Change it in Settings.');
     else if(e.error==='no-speech')
-      note($('noteMsg'),'Nothing was heard. Press Speak it and talk closer to the phone.','err');
+      note($(msgId),'Nothing was heard. Press MIC and talk closer to the phone.','err');
     else if(e.error!=='aborted')
-      keyboardFallback('Voice stopped.');
+      keyboardFallback(input,msgId,'Voice stopped.');
   };
   rec.onend=function(){
-    listening=false; $('micBtn').textContent='Speak it';
+    micNow=null; btn.classList.remove('live'); btn.textContent='MIC';
     if(failed) return;
-    if($('noteText').value.trim()) note($('noteMsg'),'Check the words, then press Save note.','ok');
-    else note($('noteMsg'),'Nothing was heard. Press Speak it and talk closer to the phone.','err');
+    if(input.value.trim()) note($(msgId),'Check the words, then save.','ok');
+    else note($(msgId),'Nothing was heard. Press MIC and talk closer to the phone.','err');
   };
-  try{ rec.start(); }catch(err){ keyboardFallback('Could not start the microphone.'); }
-};
+  try{ rec.start(); }catch(err){ micNow=null; keyboardFallback(input,msgId,'Could not start the microphone.'); }
+}
+Array.prototype.forEach.call(document.querySelectorAll('button.mic'),function(b){
+  b.onclick=function(){ startMic(b); };
+});
 
 /* ---------- settings ---------- */
 $('gear').onclick=function(){ $('mSettings').classList.add('on'); };
 $('closeSettings').onclick=function(){ $('mSettings').classList.remove('on'); };
 $('storeName').onchange=function(){ D.store=$('storeName').value.trim(); $('brand').textContent=D.store||'Listahan'; save(); };
+$('voiceLang').onchange=function(){ D.voiceLang=$('voiceLang').value; save(); };
 $('backup').onclick=function(){
   var blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
   var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
@@ -1079,6 +1090,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.modal'),function(m){
   if(!D.utang) D.utang=[];
   D.notes=(D.notes||[]).filter(function(e){return e&&e.text&&!/^error:/i.test(e.text);});
   $('storeName').value=D.store||'';
+  if(D.voiceLang) $('voiceLang').value=D.voiceLang;
   if(D.store) $('brand').textContent=D.store;
   bindCalc(); render();
 })();
