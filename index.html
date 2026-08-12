@@ -15,27 +15,20 @@ html,body{margin:0;padding:0}
 body{background:var(--paper);color:var(--black);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.5;padding:0 0 100px;overscroll-behavior-y:contain}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 .mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
-
 header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 10px}
 .brand{font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:var(--gray)}
 .gear{background:none;border:1px solid var(--gray);border-radius:2px;font:inherit;color:var(--gray);padding:7px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
-
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--hair);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;background:none;border:0;padding:9px 1px 11px;font:inherit;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--gray);cursor:pointer;border-top:3px solid transparent;margin-top:-1px}
 nav button.on{color:var(--ink);border-top-color:var(--ink)}
 nav button i{display:block;font-style:normal;font-size:17px;line-height:21px;font-weight:600}
-
 section{display:none} section.on{display:block}
-
 h2{font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--gray);margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--hair)}
 h2:first-of-type{margin-top:6px;padding-top:0;border-top:0}
-
 .hero{padding:8px 0 10px}
 .hero .lbl{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
 .hero .amt{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;font-size:clamp(38px,12vw,54px);color:var(--ink);line-height:1.1;letter-spacing:-.02em}
 .hero .sub{font-size:12.5px;color:var(--gray);margin-top:2px}
-
-/* every field is full width with the label above the box */
 .fld{margin:0 0 12px}
 .fld label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--black);margin-bottom:5px}
 .fld label em{display:block;font-style:normal;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;color:var(--gray);margin-top:2px}
@@ -48,18 +41,15 @@ button.mic{flex:0 0 58px;min-height:48px;border:1px solid var(--gray);background
 button.mic.live{background:var(--ink);border-color:var(--ink);color:#fff}
 input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield}
-
 .calc{font-size:13px;color:var(--gray);line-height:1.6;padding:0 0 12px;border-left:3px solid var(--hair);padding-left:11px;margin-bottom:12px}
 .calc b{color:var(--black);font-weight:700}
 .calc s{text-decoration:none;color:var(--ink);font-weight:700}
-
 button{font-family:inherit}
 .btn{display:block;width:100%;min-height:52px;padding:8px 16px;border:2px solid var(--black);background:transparent;color:var(--black);font-size:15px;font-weight:700;letter-spacing:.02em;border-radius:2px;cursor:pointer;margin-top:8px}
 .btn.go{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.gh{min-height:44px;font-size:13px;border-width:1px;border-color:var(--gray);color:var(--gray)}
 .btn:disabled{opacity:.4;cursor:default}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-
 .hint{font-size:13px;color:var(--gray);line-height:1.55;padding:0 0 10px}
 .status{font-size:13px;line-height:1.5;padding:6px 0;color:var(--gray);min-height:8px}
 .status.err{color:var(--ink);font-weight:600}
@@ -67,8 +57,6 @@ button{font-family:inherit}
 .spin{display:inline-block;width:11px;height:11px;border:2px solid var(--ink);border-right-color:transparent;border-radius:50%;animation:s .7s linear infinite;margin-right:6px;vertical-align:-1px}
 @keyframes s{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
-
-/* list rows */
 .r{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--hair)}
 .r .n{flex:1;min-width:0}
 .r .n b{display:block;font-size:17px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -86,28 +74,23 @@ button{font-family:inherit}
 .r .acts button.del{color:var(--ink);border-color:var(--ink)}
 .r.small .n b{font-size:15px}
 .empty{font-size:13px;color:var(--gray);line-height:1.6;padding:10px 0}
-
 .editbox{padding:12px 0 4px;border-bottom:2px solid var(--black);margin-bottom:6px}
 .sub-open{padding:2px 0 14px 12px;border-left:3px solid var(--ink);margin-bottom:10px}
-
 .cnt{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--hair)}
 .cnt .n{flex:1;min-width:0}
 .cnt .n b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnt .n s{display:block;text-decoration:none;font-size:11.5px;color:var(--gray)}
 .cnt input{width:88px;flex:0 0 88px;min-height:46px;text-align:right;border:1px solid var(--gray);background:#fff;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;font-weight:600;padding:0 8px;border-radius:2px;color:var(--black)}
-
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}
 .thumbs::-webkit-scrollbar{display:none}
 .th{flex:0 0 auto;width:78px}
 .th img{width:78px;height:78px;object-fit:cover;display:block;border:1px solid var(--gray);background:#fff;border-radius:2px}
 .th button{width:100%;min-height:32px;margin-top:3px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:12px;font-weight:700;border-radius:2px;cursor:pointer}
-
 .den{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--hair)}
 .den .d{flex:0 0 74px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:600;font-size:16px;text-align:right}
 .den input{flex:0 0 96px;min-height:46px;text-align:right;border:1px solid var(--gray);background:#fff;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:16px;font-weight:600;padding:0 8px;border-radius:2px;color:var(--black)}
 .den .x{flex:1;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;color:var(--gray);text-align:right}
 .hero[role=button]{cursor:pointer}
-
 .modal{position:fixed;inset:0;background:rgba(26,24,21,.66);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.on{display:flex}
 .box{background:var(--paper);border-radius:3px;padding:16px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}
@@ -118,189 +101,58 @@ button{font-family:inherit}
 </style>
 </head>
 <body>
-
 <div class="wrap">
 <header><div class="brand" id="brand">Listahan</div><button class="gear" id="gear">Settings</button></header>
-
-<!-- ============ STORE ============ -->
 <section id="s-store" class="on">
-  <div class="hero" id="cashHero" role="button" tabindex="0">
-    <div class="lbl">Money on hand &#9662;</div>
-    <div class="amt mono" id="hCash">&#8369;0</div>
-    <div class="sub" id="hCashSub">Tap here to count your money</div>
-  </div>
-
+  <div class="hero" id="cashHero" role="button" tabindex="0"><div class="lbl">Money on hand &#9662;</div><div class="amt mono" id="hCash">&#8369;0</div><div class="sub" id="hCashSub">Tap here to count your money</div></div>
   <div class="r"><div class="n"><b>Sales today</b><s id="salesTodaySub"></s></div><div class="v mono gre" id="salesToday">&#8369;0</div></div>
   <div class="r"><div class="n"><b>Sales this month</b><s id="salesMonthSub"></s></div><div class="v mono" id="salesMonth">&#8369;0</div></div>
   <div class="r"><div class="n"><b>Stock at cost</b><s id="stockSub">Count the shelf to fill this in</s></div><div class="v mono" id="tStock">&#8369;0</div></div>
   <div class="r"><div class="n"><b>Utang owed to you</b><s id="utangSub">Nobody owes you yet</s></div><div class="v mono red" id="tUtang">&#8369;0</div></div>
   <div class="r"><div class="n"><b>What the store is worth</b><s>Cash plus stock plus utang</s></div><div class="v mono" id="worth">&#8369;0</div></div>
-
-  <h2>Profit</h2>
-  <div class="hint" id="pnlHint"></div>
-  <div id="pnl"></div>
-  <div class="calc" id="pnlCheck"></div>
-
-  <h2>Best sellers</h2>
-  <div id="best"></div>
-
-  <h2>Money asleep on the shelf</h2>
-  <div class="hint">Products that did not sell one piece in the whole period, but are still sitting there.</div>
-  <div id="dead"></div>
-
-  <h2>Close the day</h2>
-  <div class="hint">Do this once at closing. Sales is everything you sold today. For the money, tap Money on hand at the top and count bills and apps together, or type the total here.  Saving again on the same day replaces that day, it does not add a second one.</div>
+  <h2>Profit</h2><div class="hint" id="pnlHint"></div><div id="pnl"></div><div class="calc" id="pnlCheck"></div>
+  <h2>Best sellers</h2><div id="best"></div>
+  <h2>Money asleep on the shelf</h2><div class="hint">Products that did not sell one piece in the whole period, but are still sitting there.</div><div id="dead"></div>
+  <h2>Close the day</h2><div class="hint">Do this once at closing. Sales is everything you sold today. For the money, tap Money on hand at the top and count bills and apps together, or type the total here.  Saving again on the same day replaces that day, it does not add a second one.</div>
   <div class="fld"><label>Sales today<em>everything you sold today, cash and utang together</em></label><div class="mrow"><input class="mono num" id="fSales" type="number" inputmode="decimal" placeholder="0"><button type="button" class="mic" data-mic="fSales" data-msg="dayMsg" data-num="1">MIC</button></div></div>
   <div class="fld"><label>Money counted<em>bills plus GCash and the other apps, if you are not using the counter</em></label><input class="mono num" id="fCash" type="number" inputmode="decimal" placeholder="0"></div>
-  <button class="btn go" id="saveDay">Save the day</button>
-  <div class="status" id="dayMsg"></div>
-
-  <h2>Daily record</h2>
-  <div id="dayLog"></div>
+  <button class="btn go" id="saveDay">Save the day</button><div class="status" id="dayMsg"></div><h2>Daily record</h2><div id="dayLog"></div>
 </section>
-
-<!-- ============ PRODUCTS ============ -->
 <section id="s-products">
-  <h2>Add product</h2>
-  <div class="hint">Enter it the way you buy it. One ream of New Berlin is 200 sticks, so pieces is 200 and total cost is what you paid for the whole ream.</div>
-
+  <h2>Add product</h2><div class="hint">Enter it the way you buy it. One ream of New Berlin is 200 sticks, so pieces is 200 and total cost is what you paid for the whole ream.</div>
   <div class="fld"><label>Product name</label><div class="mrow"><input id="pName" placeholder="New Berlin" autocomplete="off"><button type="button" class="mic" data-mic="pName" data-msg="prodMsg">MIC</button></div></div>
   <div class="fld"><label>How many pieces in one buy<em>200 sticks in one ream</em></label><input class="mono num" id="pQty" type="number" inputmode="numeric" placeholder="200"></div>
   <div class="fld"><label>What you call one piece<em>stick, pack, kilo, bottle</em></label><input id="pUnit" placeholder="stick" autocomplete="off"></div>
   <div class="fld"><label>Total cost<em>what you paid for the whole buy</em></label><input class="mono num" id="pCost" type="number" inputmode="decimal" placeholder="390"></div>
   <div class="fld"><label>Selling price<em>what you charge for one piece</em></label><input class="mono num" id="pPrice" type="number" inputmode="decimal" placeholder="2.50"></div>
-  <div class="calc" id="pCalc"></div>
-  <button class="btn go" id="addProd">Add product</button>
-  <div class="status" id="prodMsg"></div>
-
-  <h2>Your products</h2>
-  <div id="prodList"></div>
+  <div class="calc" id="pCalc"></div><button class="btn go" id="addProd">Add product</button><div class="status" id="prodMsg"></div><h2>Your products</h2><div id="prodList"></div>
 </section>
-
-<!-- ============ COUNT ============ -->
-<section id="s-count">
-  <h2>Count the shelf</h2>
-  <div class="hint" id="lastCountMsg"></div>
-  <div id="countList"></div>
-  <button class="btn go" id="saveCount">Save count</button>
-  <div class="status" id="countMsg"></div>
-  <h2>Count history</h2>
-  <div id="countHist"></div>
-</section>
-
-<!-- ============ BUY ============ -->
+<section id="s-count"><h2>Count the shelf</h2><div class="hint" id="lastCountMsg"></div><div id="countList"></div><button class="btn go" id="saveCount">Save count</button><div class="status" id="countMsg"></div><h2>Count history</h2><div id="countHist"></div></section>
 <section id="s-buys">
-  <h2>What to buy next</h2>
-  <div class="hint" id="reorderHint"></div>
-  <div id="reorder"></div>
-  <button class="btn gh" id="copyOrder">Copy the list to send to the supplier</button>
-
-  <h2>Add purchase</h2>
-  <div class="hint">What you bought from the supplier today.</div>
+  <h2>What to buy next</h2><div class="hint" id="reorderHint"></div><div id="reorder"></div><button class="btn gh" id="copyOrder">Copy the list to send to the supplier</button>
+  <h2>Add purchase</h2><div class="hint">What you bought from the supplier today.</div>
   <div class="fld"><label>Product</label><div class="mrow"><input id="bName" placeholder="New Berlin" autocomplete="off" list="itemlist"><button type="button" class="mic" data-mic="bName" data-msg="buyMsg">MIC</button></div><datalist id="itemlist"></datalist></div>
   <div class="fld"><label>How many pieces you bought<em>200 sticks in one ream</em></label><input class="mono num" id="bQty" type="number" inputmode="numeric" placeholder="200"></div>
   <div class="fld"><label>Total cost you paid<em>the whole amount, not the price of one piece</em></label><input class="mono num" id="bCost" type="number" inputmode="decimal" placeholder="390"></div>
-  <div class="calc" id="bCalc"></div>
-  <button class="btn go" id="addBuy">Save purchase</button>
-  <div class="status" id="buyMsg"></div>
-
-  <h2>Receipt photos</h2>
-  <div class="hint">Snap the receipt so you can check it later. Photos stay on this phone.</div>
-  <button class="btn" id="camBtn">Take a photo</button>
-  <button class="btn gh" id="filePick">Pick a photo you already have</button>
-  <input type="file" id="fileIn" accept="image/*" multiple class="hidden">
-  <div class="thumbs" id="thumbs"></div>
-  <div class="status" id="photoMsg"></div>
-
-  <h2>Purchases</h2>
-  <div id="buyList"></div>
+  <div class="calc" id="bCalc"></div><button class="btn go" id="addBuy">Save purchase</button><div class="status" id="buyMsg"></div>
+  <h2>Receipt photos</h2><div class="hint">Snap the receipt so you can check it later. Photos stay on this phone.</div><button class="btn" id="camBtn">Take a photo</button><button class="btn gh" id="filePick">Pick a photo you already have</button><input type="file" id="fileIn" accept="image/*" multiple class="hidden"><div class="thumbs" id="thumbs"></div><div class="status" id="photoMsg"></div>
+  <h2>Purchases</h2><div id="buyList"></div>
 </section>
-
-<!-- ============ UTANG ============ -->
 <section id="s-utang">
-  <div class="hero">
-    <div class="lbl">Total utang owed to you</div>
-    <div class="amt mono" id="uTotal">&#8369;0</div>
-    <div class="sub" id="uSub">Nobody owes you yet</div>
-  </div>
-
+  <div class="hero"><div class="lbl">Total utang owed to you</div><div class="amt mono" id="uTotal">&#8369;0</div><div class="sub" id="uSub">Nobody owes you yet</div></div>
   <h2>Write in the utang book</h2>
   <div class="fld"><label>Name</label><div class="mrow"><input id="uName" placeholder="MARIA" autocomplete="off" list="utanglist"><button type="button" class="mic" data-mic="uName" data-msg="uMsg">MIC</button></div><datalist id="utanglist"></datalist></div>
   <div class="fld"><label>What they took<em>leave empty for a payment</em></label><div class="mrow"><input id="uItem" placeholder="Kopiko, 3 sticks" autocomplete="off"><button type="button" class="mic" data-mic="uItem" data-msg="uMsg">MIC</button></div></div>
   <div class="fld"><label>Amount</label><div class="mrow"><input class="mono num" id="uAmt" type="number" inputmode="decimal" placeholder="0"><button type="button" class="mic" data-mic="uAmt" data-msg="uMsg" data-num="1">MIC</button></div></div>
-  <button class="btn go" id="uCharge">Add to their utang</button>
-  <button class="btn" id="uPay">They paid this amount</button>
-  <div class="status" id="uMsg"></div>
-
-  <h2>Who owes you</h2>
-  <div id="uList"></div>
-  <button class="btn gh" id="uCopy">Copy the list to send</button>
+  <button class="btn go" id="uCharge">Add to their utang</button><button class="btn" id="uPay">They paid this amount</button><div class="status" id="uMsg"></div><h2>Who owes you</h2><div id="uList"></div><button class="btn gh" id="uCopy">Copy the list to send</button>
 </section>
-
-
 </div>
-
-<nav>
-  <button data-t="store" class="on"><i>&#8369;</i>Store</button>
-  <button data-t="products"><i>&#9636;</i>Products</button>
-  <button data-t="count"><i>&#9707;</i>Inventory</button>
-  <button data-t="buys"><i>&#8681;</i>Buy</button>
-  <button data-t="utang"><i>&#9998;</i>Utang</button>
-</nav>
-
-<!-- cash count -->
-<div class="modal" id="mCash"><div class="box">
-  <h3>Count your money</h3>
-  <p>Bills first, then what is in each app. It adds itself. Put every peso you are counting as store money, even the old sales in your pocket.</p>
-  <div id="denomList"></div>
-  <h3 style="margin-top:14px">In your apps</h3>
-  <div id="walletList"></div>
-  <div class="calc" id="denomTotal"></div>
-  <button class="btn go" id="denomSave">Save as money on hand</button>
-  <button class="btn" id="denomClose">Cancel</button>
-</div></div>
-
-<!-- settings -->
-<div class="modal" id="mSettings"><div class="box">
-  <h3>Settings</h3>
-  <p>Everything is stored on this phone only. Nothing is sent anywhere.</p>
-  <div class="fld"><label>Store name</label><input id="storeName" placeholder="optional"></div>
-  <div class="fld"><label>Voice language<em>what the MIC buttons listen for</em></label><select id="voiceLang">
-    <option value="fil-PH">Filipino</option>
-    <option value="tl-PH">Tagalog</option>
-    <option value="ceb-PH">Cebuano</option>
-    <option value="en-PH">English (Philippines)</option>
-    <option value="en-US">English (US)</option>
-    <option value="id-ID">Bahasa Indonesia</option>
-    <option value="hi-IN">Hindi</option>
-  </select></div>
-  <button class="btn gh" id="backup">Download a backup</button>
-  <button class="btn gh" id="restore">Restore from a backup</button>
-  <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
-  <button class="btn gh" id="wipe" style="color:var(--ink);border-color:var(--ink)">Delete everything</button>
-  <div class="status" id="setMsg"></div>
-  <button class="btn" id="closeSettings">Close</button>
-</div></div>
-
-<!-- camera -->
-<div class="modal" id="mCamera"><div class="box">
-  <h3>Take a photo</h3>
-  <video id="camVideo" playsinline autoplay muted></video>
-  <div class="status" id="camMsg"></div>
-  <button class="btn go" id="camSnap">Take the photo</button>
-  <button class="btn" id="camClose">Cancel</button>
-</div></div>
-
+<nav><button data-t="store" class="on"><i>&#8369;</i>Store</button><button data-t="products"><i>&#9636;</i>Products</button><button data-t="count"><i>&#9707;</i>Inventory</button><button data-t="buys"><i>&#8681;</i>Buy</button><button data-t="utang"><i>&#9998;</i>Utang</button></nav>
+<div class="modal" id="mCash"><div class="box"><h3>Count your money</h3><p>Bills first, then what is in each app. It adds itself. Put every peso you are counting as store money, even the old sales in your pocket.</p><div id="denomList"></div><h3 style="margin-top:14px">In your apps</h3><div id="walletList"></div><div class="calc" id="denomTotal"></div><button class="btn go" id="denomSave">Save as money on hand</button><button class="btn" id="denomClose">Cancel</button></div></div>
+<div class="modal" id="mSettings"><div class="box"><h3>Settings</h3><p>Everything is stored on this phone only. Nothing is sent anywhere.</p><div class="fld"><label>Store name</label><input id="storeName" placeholder="optional"></div><div class="fld"><label>Voice language<em>what the MIC buttons listen for</em></label><select id="voiceLang"><option value="fil-PH">Filipino</option><option value="tl-PH">Tagalog</option><option value="ceb-PH">Cebuano</option><option value="en-PH">English (Philippines)</option><option value="en-US">English (US)</option><option value="id-ID">Bahasa Indonesia</option><option value="hi-IN">Hindi</option></select></div><button class="btn gh" id="backup">Download a backup</button><button class="btn gh" id="restore">Restore from a backup</button><input type="file" id="restoreFile" accept=".json,application/json" class="hidden"><button class="btn gh" id="wipe" style="color:var(--ink);border-color:var(--ink)">Delete everything</button><div class="status" id="setMsg"></div><button class="btn" id="closeSettings">Close</button></div></div>
+<div class="modal" id="mCamera"><div class="box"><h3>Take a photo</h3><video id="camVideo" playsinline autoplay muted></video><div class="status" id="camMsg"></div><button class="btn go" id="camSnap">Take the photo</button><button class="btn" id="camClose">Cancel</button></div></div>
 <script>
-/* ==================== storage ==================== */
-var S=(function(){
-  var ok=false; try{localStorage.setItem('__t','1');localStorage.removeItem('__t');ok=true;}catch(e){}
-  var mem={};
-  return{ ok:ok,
-    get:function(k){ return ok?localStorage.getItem(k):(mem[k]||null); },
-    set:function(k,v){ if(!ok){mem[k]=v;return true;} try{localStorage.setItem(k,v);return true;}catch(e){return false;} } };
-})();
-
+var S=(function(){var ok=false;try{localStorage.setItem('__t','1');localStorage.removeItem('__t');ok=true;}catch(e){}var mem={};return{ok:ok,get:function(k){return ok?localStorage.getItem(k):(mem[k]||null);},set:function(k,v){if(!ok){mem[k]=v;return true;}try{localStorage.setItem(k,v);return true;}catch(e){return false;}}};})();
 var $=function(i){return document.getElementById(i);};
 var P=function(n){return '\u20B1'+(Math.round(Number(n)||0)).toLocaleString();};
 var P2=function(n){n=Number(n)||0;return '\u20B1'+n.toFixed(2);};
@@ -309,791 +161,88 @@ var today=function(){return new Date().toISOString().slice(0,10);};
 var dshow=function(d){return d?d.slice(5).replace('-','/'):'';};
 var daysAgo=function(d){return Math.max(0,Math.round((new Date(today())-new Date(d))/864e5));};
 var num=function(id){var v=$(id).value;return v===''?null:Number(v);};
-
-/* stop the mouse wheel and arrow keys from silently changing a typed number */
-document.addEventListener('wheel',function(){
-  var a=document.activeElement;
-  if(a&&a.tagName==='INPUT'&&a.type==='number') a.blur();
-},{passive:true});
-document.addEventListener('keydown',function(e){
-  var a=document.activeElement;
-  if(a&&a.tagName==='INPUT'&&a.type==='number'&&(e.key==='ArrowUp'||e.key==='ArrowDown')) e.preventDefault();
-});
-
-/* ==================== data ==================== */
-/* product {id,name,unit,qty,cost,price}  qty = pieces in one buy, cost = total for that buy, price = per piece
-   day     {date,sales,cash}
-   utang   {id,name,lines:[{date,item,amount}]}   amount positive = took goods, negative = paid          */
+document.addEventListener('wheel',function(){var a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.type==='number')a.blur();},{passive:true});
+document.addEventListener('keydown',function(e){var a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.type==='number'&&(e.key==='ArrowUp'||e.key==='ArrowDown'))e.preventDefault();});
 var D={products:[],counts:[],buys:[],days:[],utang:[],notes:[],photos:[],store:'',voiceLang:''};
-var editProd=null, editDay=null, editUtang=null, openUtang=null;
-
-function unitCost(p){ var q=Number(p.qty)||0; return q>0?(Number(p.cost)||0)/q:0; }
-function profitEach(p){ return (Number(p.price)||0)-unitCost(p); }
-function marginPct(p){ var s=Number(p.price)||0; return s>0?Math.round(profitEach(p)/s*100):0; }
-function stockValue(){
-  var c=D.counts.length?D.counts[D.counts.length-1]:null; if(!c) return 0;
-  return D.products.reduce(function(s,p){ return s+(Number(c.qty[p.id])||0)*unitCost(p); },0);
-}
-/* ---- periodic inventory: sold = opening count + purchases - closing count ---- */
-function lastCount(){ return D.counts.length?D.counts[D.counts.length-1]:null; }
-function prevCount(){ return D.counts.length>1?D.counts[D.counts.length-2]:null; }
-function daysBetween(a,b){ return Math.max(1,Math.round((new Date(b)-new Date(a))/864e5)); }
-function boughtBetween(id,from,to){
-  return D.buys.filter(function(b){return b.id===id&&b.date>from&&b.date<=to;})
-               .reduce(function(s,b){return s+(Number(b.qty)||0);},0); }
-function boughtAfter(id,from){
-  return D.buys.filter(function(b){return b.id===id&&b.date>from;})
-               .reduce(function(s,b){return s+(Number(b.qty)||0);},0); }
-function onHand(id){ var c=lastCount(); if(!c) return 0;
-  return (Number(c.qty[id])||0)+boughtAfter(id,c.date); }
-function period(){
-  var a=prevCount(), b=lastCount(); if(!a||!b) return null;
-  var n=daysBetween(a.date,b.date);
-  var rows=D.products.map(function(p){
-    var open=Number(a.qty[p.id])||0, close=Number(b.qty[p.id])||0;
-    var bought=boughtBetween(p.id,a.date,b.date);
-    var sold=Math.max(0,open+bought-close);
-    return {p:p,open:open,close:close,bought:bought,sold:sold,
-      revenue:sold*(Number(p.price)||0), cogs:sold*unitCost(p),
-      profit:sold*profitEach(p), rate:sold/n};
-  });
-  return {from:a.date,to:b.date,n:n,rows:rows,
-    revenue:rows.reduce(function(s,r){return s+r.revenue;},0),
-    cogs:rows.reduce(function(s,r){return s+r.cogs;},0),
-    profit:rows.reduce(function(s,r){return s+r.profit;},0)};
-}
-function recordedSales(from,to){
-  return D.days.filter(function(d){return d.date>from&&d.date<=to;})
-               .reduce(function(s,d){return s+(Number(d.sales)||0);},0); }
-function reorderLines(){
-  var pd=period(); if(!pd) return [];
-  return pd.rows.filter(function(r){return r.rate>0;})
-    .map(function(r){ var left=onHand(r.p.id);
-      return {p:r.p,rate:r.rate,left:left,daysLeft:left/r.rate,
-              buy:Math.max(1,Math.ceil(r.rate*14-left))}; })
-    .filter(function(r){return r.daysLeft<10;})
-    .sort(function(x,y){return x.daysLeft-y.daysLeft;});
-}
-
-function lastDay(){ return D.days.length?D.days[D.days.length-1]:null; }
-function prevDay(){ return D.days.length>1?D.days[D.days.length-2]:null; }
-function cashNow(){ var d=lastDay(); return d&&d.cash!=null?Number(d.cash):0; }
-function salesOn(date){ var d=D.days.filter(function(x){return x.date===date;})[0]; return d?Number(d.sales)||0:0; }
-function salesMonth(){ var m=today().slice(0,7);
-  return D.days.filter(function(x){return x.date.slice(0,7)===m;}).reduce(function(s,x){return s+(Number(x.sales)||0);},0); }
-function utangOf(u){ return (u.lines||[]).reduce(function(s,l){return s+(Number(l.amount)||0);},0); }
-function utangTotal(){ return D.utang.reduce(function(s,u){return s+utangOf(u);},0); }
-
-function save(){
-  if(!S.set('listahan.v3',JSON.stringify(D)))
-    note($('photoMsg'),'This phone has run out of storage. Delete some receipt photos.','err');
-  render();
-}
-function note(el,txt,cls){ el.className='status'+(cls?' '+cls:''); el.textContent=txt;
-  if(cls==='ok') setTimeout(function(){ if(el.textContent===txt){el.textContent='';el.className='status';} },2400); }
-
-/* ==================== shared row ==================== */
-function rowEl(title,sub,val,cls,acts,small){
-  var r=document.createElement('div'); r.className='r'+(small?' small':'');
-  var n=document.createElement('div'); n.className='n';
-  n.innerHTML='<b>'+esc(title)+'</b>'+(sub?'<s>'+esc(sub)+'</s>':'');
-  r.appendChild(n);
-  if(val!=null){ var v=document.createElement('div'); v.className='v mono '+(cls||''); v.textContent=val; r.appendChild(v); }
-  if(acts&&acts.length){
-    var a=document.createElement('div'); a.className='acts';
-    var inline=acts.filter(function(x){return x.keep;}), hidden=acts.filter(function(x){return !x.keep;});
-    inline.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.textContent=x.label;
-      if(x.danger) b.className='del'; b.onclick=x.fn; a.appendChild(b); });
-    if(hidden.length){
-      var dots=document.createElement('button'); dots.type='button'; dots.className='dots';
-      dots.setAttribute('aria-label','More'); dots.innerHTML='&#8942;';
-      var menu=document.createElement('div'); menu.className='menu';
-      hidden.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.textContent=x.label;
-        if(x.danger) b.className='del';
-        b.onclick=function(e){ e.stopPropagation(); closeMenus(); x.fn(); }; menu.appendChild(b); });
-      dots.onclick=function(e){ e.stopPropagation(); var was=menu.classList.contains('on'); closeMenus(); if(!was) menu.classList.add('on'); };
-      a.appendChild(dots); a.appendChild(menu);
-    }
-    r.appendChild(a); }
-  return r;
-}
-function closeMenus(){ Array.prototype.forEach.call(document.querySelectorAll('.acts .menu.on'),function(m){ m.classList.remove('on'); }); }
+var editProd=null,editDay=null,editUtang=null,openUtang=null;
+function unitCost(p){var q=Number(p.qty)||0;return q>0?(Number(p.cost)||0)/q:0;}
+function profitEach(p){return (Number(p.price)||0)-unitCost(p);}
+function marginPct(p){var s=Number(p.price)||0;return s>0?Math.round(profitEach(p)/s*100):0;}
+function stockValue(){var c=D.counts.length?D.counts[D.counts.length-1]:null;if(!c)return 0;return D.products.reduce(function(s,p){return s+(Number(c.qty[p.id])||0)*unitCost(p);},0);}
+function lastCount(){return D.counts.length?D.counts[D.counts.length-1]:null;}
+function prevCount(){return D.counts.length>1?D.counts[D.counts.length-2]:null;}
+function daysBetween(a,b){return Math.max(1,Math.round((new Date(b)-new Date(a))/864e5));}
+function boughtBetween(id,from,to){return D.buys.filter(function(b){return b.id===id&&b.date>from&&b.date<=to;}).reduce(function(s,b){return s+(Number(b.qty)||0);},0);}
+function boughtAfter(id,from){return D.buys.filter(function(b){return b.id===id&&b.date>from;}).reduce(function(s,b){return s+(Number(b.qty)||0);},0);}
+function onHand(id){var c=lastCount();if(!c)return 0;return (Number(c.qty[id])||0)+boughtAfter(id,c.date);}
+function period(){var a=prevCount(),b=lastCount();if(!a||!b)return null;var n=daysBetween(a.date,b.date);var rows=D.products.map(function(p){var open=Number(a.qty[p.id])||0,close=Number(b.qty[p.id])||0;var bought=boughtBetween(p.id,a.date,b.date);var sold=Math.max(0,open+bought-close);return{p:p,open:open,close:close,bought:bought,sold:sold,revenue:sold*(Number(p.price)||0),cogs:sold*unitCost(p),profit:sold*profitEach(p),rate:sold/n};});return{from:a.date,to:b.date,n:n,rows:rows,revenue:rows.reduce(function(s,r){return s+r.revenue;},0),cogs:rows.reduce(function(s,r){return s+r.cogs;},0),profit:rows.reduce(function(s,r){return s+r.profit;},0)};}
+function recordedSales(from,to){return D.days.filter(function(d){return d.date>from&&d.date<=to;}).reduce(function(s,d){return s+(Number(d.sales)||0);},0);}
+function reorderLines(){var pd=period();if(!pd)return[];return pd.rows.filter(function(r){return r.rate>0;}).map(function(r){var left=onHand(r.p.id);return{p:r.p,rate:r.rate,left:left,daysLeft:left/r.rate,buy:Math.max(1,Math.ceil(r.rate*14-left))};}).filter(function(r){return r.daysLeft<10;}).sort(function(x,y){return x.daysLeft-y.daysLeft;});}
+function lastDay(){return D.days.length?D.days[D.days.length-1]:null;}
+function prevDay(){return D.days.length>1?D.days[D.days.length-2]:null;}
+function cashNow(){var d=lastDay();return d&&d.cash!=null?Number(d.cash):0;}
+function salesOn(date){var d=D.days.filter(function(x){return x.date===date;})[0];return d?Number(d.sales)||0:0;}
+function salesMonth(){var m=today().slice(0,7);return D.days.filter(function(x){return x.date.slice(0,7)===m;}).reduce(function(s,x){return s+(Number(x.sales)||0);},0);}
+function utangOf(u){return(u.lines||[]).reduce(function(s,l){return s+(Number(l.amount)||0);},0);}
+function utangTotal(){return D.utang.reduce(function(s,u){return s+utangOf(u);},0);}
+function save(){if(!S.set('listahan.v3',JSON.stringify(D)))note($('photoMsg'),'This phone has run out of storage. Delete some receipt photos.','err');render();}
+function note(el,txt,cls){el.className='status'+(cls?' '+cls:'');el.textContent=txt;if(cls==='ok')setTimeout(function(){if(el.textContent===txt){el.textContent='';el.className='status';}},2400);}
+function rowEl(title,sub,val,cls,acts,small){var r=document.createElement('div');r.className='r'+(small?' small':'');var n=document.createElement('div');n.className='n';n.innerHTML='<b>'+esc(title)+'</b>'+(sub?'<s>'+esc(sub)+'</s>':'');r.appendChild(n);if(val!=null){var v=document.createElement('div');v.className='v mono '+(cls||'');v.textContent=val;r.appendChild(v);}if(acts&&acts.length){var a=document.createElement('div');a.className='acts';var inline=acts.filter(function(x){return x.keep;}),hidden=acts.filter(function(x){return !x.keep;});inline.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x.label;if(x.danger)b.className='del';b.onclick=x.fn;a.appendChild(b);});if(hidden.length){var dots=document.createElement('button');dots.type='button';dots.className='dots';dots.setAttribute('aria-label','More');dots.innerHTML='&#8942;';var menu=document.createElement('div');menu.className='menu';hidden.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x.label;if(x.danger)b.className='del';b.onclick=function(e){e.stopPropagation();closeMenus();x.fn();};menu.appendChild(b);});dots.onclick=function(e){e.stopPropagation();var was=menu.classList.contains('on');closeMenus();if(!was)menu.classList.add('on');};a.appendChild(dots);a.appendChild(menu);}r.appendChild(a);}return r;}
+function closeMenus(){Array.prototype.forEach.call(document.querySelectorAll('.acts .menu.on'),function(m){m.classList.remove('on');});}
 document.addEventListener('click',closeMenus);
-function fieldEl(label,hint,value,type){
-  var d=document.createElement('div'); d.className='fld';
-  var l=document.createElement('label'); l.innerHTML=esc(label)+(hint?'<em>'+esc(hint)+'</em>':'');
-  var i=document.createElement('input'); i.value=(value==null?'':value);
-  if(type==='number'){ i.type='number'; i.inputMode='decimal'; i.className='mono num'; }
-  d.appendChild(l); d.appendChild(i); d.input=i; return d;
-}
-
-/* ==================== render ==================== */
-function render(){ rStore(); rProducts(); rCount(); rBuys(); rUtang(); }
-
-/* ---------- store ---------- */
-function rStore(){
-  var ld=lastDay(), pd=prevDay();
-  $('hCash').textContent=P(cashNow());
-  var split='';
-  if(ld&&ld.wallets&&walletsTotal(ld.wallets)>0)
-    split=P(billsTotal(ld.bills))+' cash, '+P(walletsTotal(ld.wallets))+' in apps. ';
-  $('hCashSub').textContent= ld
-    ? (split+'Counted '+dshow(ld.date)+(pd&&pd.cash!=null?'. Before that '+P(pd.cash)+' on '+dshow(pd.date):''))
-    : 'Tap here to count your money';
-  $('salesToday').textContent=P(salesOn(today()));
-  $('salesTodaySub').textContent= D.days.some(function(x){return x.date===today();}) ? 'Saved today' : 'Not saved yet today';
-  $('salesMonth').textContent=P(salesMonth());
-  $('salesMonthSub').textContent=D.days.filter(function(x){return x.date.slice(0,7)===today().slice(0,7);}).length+' days recorded';
-  var sv=stockValue(); $('tStock').textContent=P(sv);
-  var lc=D.counts.length?D.counts[D.counts.length-1]:null;
-  $('stockSub').textContent=lc?('Counted '+dshow(lc.date)):'Count the shelf to fill this in';
-  var ut=utangTotal(); $('tUtang').textContent=P(ut);
-  var owing=D.utang.filter(function(u){return utangOf(u)>0;}).length;
-  $('utangSub').textContent=owing?(owing+(owing===1?' person owes you':' people owe you')):'Nobody owes you yet';
-  $('worth').textContent=P(cashNow()+sv+ut);
-
-  rProfit();
-
-  var log=$('dayLog'); log.innerHTML='';
-  D.days.slice().reverse().slice(0,14).forEach(function(x){
-    if(editDay===x.date){ log.appendChild(dayEditor(x)); return; }
-    var sub='Sales '+P(x.sales)+'   \u00B7   money '+P(x.cash);
-    if(x.bills){ var parts=[]; DENOMS.forEach(function(d){ if(x.bills[d]) parts.push(x.bills[d]+'\u00D7'+d); });
-      if(parts.length) sub+='   \u00B7   '+parts.join('  '); }
-    if(x.wallets){ var wp=[]; WALLETS.forEach(function(w){ if(x.wallets[w]) wp.push(w+' '+P(x.wallets[w])); });
-      if(wp.length) sub+='   \u00B7   '+wp.join('  '); }
-    log.appendChild(rowEl(dshow(x.date),sub,
-      null,'',[
-      {label:'Edit',fn:function(){ editDay=x.date; render(); }},
-      {label:'Delete',danger:true,fn:function(){ if(confirm('Delete the record for '+dshow(x.date)+'?')){ D.days=D.days.filter(function(y){return y!==x;}); editDay=null; save(); } }}
-    ],true));
-  });
-  if(!log.children.length) log.innerHTML='<div class="empty">Nothing yet. Save your first day above.</div>';
-}
-function rProfit(){
-  var pd=period(), box=$('pnl'), best=$('best'), dead=$('dead'), chk=$('pnlCheck');
-  box.innerHTML=''; best.innerHTML=''; dead.innerHTML=''; chk.innerHTML='';
-  if(!pd){
-    $('pnlHint').textContent='This needs two counts. Count the shelf today, then count again in a month. After the second count this fills in by itself.';
-    box.innerHTML='<div class="empty">Waiting for your second count.</div>';
-    best.innerHTML='<div class="empty">Waiting for your second count.</div>';
-    dead.innerHTML='<div class="empty">Waiting for your second count.</div>';
-    return;
-  }
-  $('pnlHint').textContent=dshow(pd.from)+' to '+dshow(pd.to)+', '+pd.n+' days. Worked out from your counts and your purchases, not from what you remember.';
-  var m=pd.revenue?Math.round(pd.profit/pd.revenue*100):0;
-  box.appendChild(rowEl('Revenue','what you sold',P(pd.revenue),'',null,true));
-  box.appendChild(rowEl('Cost of what you sold','what that stock cost you',P(pd.cogs),'',null,true));
-  box.appendChild(rowEl('Gross profit','',P(pd.profit),pd.profit>=0?'gre':'red',null,true));
-  box.appendChild(rowEl('Margin','',m+'%','',null,true));
-  box.appendChild(rowEl('Profit a day','',P(pd.profit/pd.n),'',null,true));
-
-  var rec=recordedSales(pd.from,pd.to);
-  if(rec>0){
-    var diff=rec-pd.revenue;
-    chk.innerHTML='You wrote down <b>'+P(rec)+'</b> of sales in this period. The shelf says you sold <b>'+P(pd.revenue)+'</b>.'+
-      (Math.abs(diff)<=pd.revenue*0.03
-        ? ' Those agree. Your books are clean.'
-        : ' That is a gap of <s>'+P(Math.abs(diff))+'</s>. '+
-          (diff<0 ? 'Stock left the shelf that was never written down. Check for utang you forgot to record, giveaways, spoilage, or missing stock.'
-                  : 'You wrote down more sales than the shelf can explain. Check for a miscount or a purchase you did not enter.'));
-  } else {
-    chk.innerHTML='Save your sales at closing each day and this will cross-check your shelf against your notebook.';
-  }
-
-  pd.rows.filter(function(r){return r.sold>0;})
-    .sort(function(a,b){return b.profit-a.profit;}).slice(0,8)
-    .forEach(function(r){
-      best.appendChild(rowEl(r.p.name,
-        r.sold+' '+(r.p.unit||'piece')+(r.sold===1?'':'s')+' sold   \u00B7   '+r.rate.toFixed(1)+' a day   \u00B7   '+P(r.revenue)+' in sales',
-        P(r.profit),'gre',null,true));
-    });
-  if(!best.children.length) best.innerHTML='<div class="empty">Nothing sold in this period.</div>';
-
-  var stuck=0;
-  pd.rows.filter(function(r){return r.sold===0&&onHand(r.p.id)>0;})
-    .forEach(function(r){ var v=onHand(r.p.id)*unitCost(r.p); stuck+=v;
-      dead.appendChild(rowEl(r.p.name,onHand(r.p.id)+' still on the shelf, none sold',P(v),'red',null,true)); });
-  if(!dead.children.length) dead.innerHTML='<div class="empty">Nothing is asleep. Everything moved.</div>';
-  else{ var t=document.createElement('div'); t.className='hint'; t.style.paddingTop='8px';
-        t.textContent=P(stuck)+' of your money is sitting in stock that did not sell. Stop reordering these.';
-        dead.appendChild(t); }
-}
-
-function dayEditor(x){
-  var d=document.createElement('div'); d.className='editbox';
-  var t=document.createElement('div'); t.className='hint'; t.textContent='Editing '+dshow(x.date);
-  var s=fieldEl('Sales that day','',x.sales,'number');
-  var c=fieldEl('Cash counted','',x.cash,'number');
-  var ok=document.createElement('button'); ok.className='btn go'; ok.textContent='Save changes';
-  ok.onclick=function(){ x.sales=Number(s.input.value)||0;
-    var nc=Number(c.input.value)||0; if(nc!==x.cash){ delete x.bills; delete x.wallets; } x.cash=nc;
-    editDay=null; save(); };
-  var no=document.createElement('button'); no.className='btn gh'; no.textContent='Cancel';
-  no.onclick=function(){ editDay=null; render(); };
-  d.appendChild(t); d.appendChild(s); d.appendChild(c); d.appendChild(ok); d.appendChild(no);
-  return d;
-}
-$('saveDay').onclick=function(){
-  var s=num('fSales'), c=num('fCash');
-  if(s===null&&c===null){ note($('dayMsg'),'Enter your sales, or the cash you counted, or both.','err'); return; }
-  var d=today(), ex=D.days.filter(function(x){return x.date===d;})[0];
-  if(!ex){ ex={date:d,sales:0,cash:0}; D.days.push(ex); }
-  if(s!==null) ex.sales=s;
-  if(c!==null){ if(c!==ex.cash){ delete ex.bills; delete ex.wallets; } ex.cash=c; }
-  D.days.sort(function(a,b){return a.date<b.date?-1:1;});
-  $('fSales').value=''; $('fCash').value='';
-  note($('dayMsg'),'Saved. Sales '+P(ex.sales)+', cash '+P(ex.cash)+'.','ok'); save();
-};
-
-/* ---------- products ---------- */
-function calcText(qty,cost,price,unit){
-  qty=Number(qty)||0; cost=Number(cost)||0; price=Number(price)||0; unit=unit||'piece';
-  if(!qty) return 'Fill in the pieces and the total cost, and the numbers appear here.';
-  if(!cost) return qty+' '+unit+'s. Now fill in the total cost.';
-  var uc=cost/qty;
-  var t='One '+unit+' costs you <b>'+P2(uc)+'</b>.';
-  if(price>0){
-    var each=price-uc, m=Math.round(each/price*100), tot=each*qty;
-    t+=' You sell at '+P2(price)+', so you earn <b>'+P2(each)+'</b> on every '+unit+
-       (m<0?' which means you are <s>losing money on this one</s>.'
-           :', a margin of <b>'+m+'%</b>.')+
-       '<br>The whole buy costs '+P(cost)+' and sells for '+P(price*qty)+
-       ', so your profit on it is <b>'+P(tot)+'</b>.';
-  } else { t+=' Now fill in the selling price to see your profit.'; }
-  return t;
-}
-function bindCalc(){
-  var f=function(){ $('pCalc').innerHTML=calcText($('pQty').value,$('pCost').value,$('pPrice').value,$('pUnit').value.trim()); };
-  ['pQty','pCost','pPrice','pUnit'].forEach(function(id){ $(id).oninput=f; }); f();
-  var g=function(){
-    var q=Number($('bQty').value)||0, c=Number($('bCost').value)||0;
-    if(!q||!c){ $('bCalc').innerHTML='Fill in the pieces and the total cost, and the cost of one piece appears here.'; return; }
-    var nm=$('bName').value.trim();
-    var p=D.products.filter(function(x){return x.name.toLowerCase()===nm.toLowerCase();})[0];
-    var t='That is <b>'+P2(c/q)+'</b> for one piece.';
-    if(p&&p.price>0){ var each=p.price-c/q;
-      t+=' You sell at '+P2(p.price)+', so you earn <b>'+P2(each)+'</b> each and <b>'+P(each*q)+'</b> on this whole buy.'; }
-    $('bCalc').innerHTML=t;
-  };
-  ['bQty','bCost','bName'].forEach(function(id){ $(id).oninput=g; }); g();
-}
-$('addProd').onclick=function(){
-  var n=$('pName').value.trim();
-  if(!n){ note($('prodMsg'),'Enter the product name.','err'); return; }
-  var q=Number($('pQty').value)||0;
-  if(q<=0){ note($('prodMsg'),'Enter how many pieces are in one buy. If you buy one at a time, enter 1.','err'); return; }
-  D.products.push({id:'p'+Date.now(),name:n,unit:$('pUnit').value.trim()||'piece',
-                   qty:q,cost:Number($('pCost').value)||0,price:Number($('pPrice').value)||0});
-  ['pName','pQty','pUnit','pCost','pPrice'].forEach(function(id){ $(id).value=''; });
-  $('pCalc').innerHTML=calcText(0,0,0,'');
-  note($('prodMsg'),'Added '+n+'.','ok'); save(); $('pName').focus();
-};
-function rProducts(){
-  var box=$('prodList'); box.innerHTML='';
-  D.products.slice().sort(function(a,b){return a.name.localeCompare(b.name);}).forEach(function(p){
-    if(editProd===p.id){ box.appendChild(prodEditor(p)); return; }
-    var u=p.unit||'piece';
-    var sub=p.qty+' '+u+(p.qty===1?'':'s')+' for '+P(p.cost)+'   \u00B7   '+P2(unitCost(p))+' each';
-    if(p.price>0) sub+='   \u00B7   sell '+P2(p.price)+'   \u00B7   earn '+P2(profitEach(p))+' each';
-    box.appendChild(rowEl(p.name,sub,(p.price>0?marginPct(p)+'%':'set price'),
-      (p.price>0?(profitEach(p)>=0?'gre':'red'):''),[
-      {label:'Edit',fn:function(){ editProd=p.id; render(); window.scrollTo(0,0); }},
-      {label:'Delete',danger:true,fn:function(){ if(confirm('Delete '+p.name+'?')){ D.products=D.products.filter(function(x){return x.id!==p.id;}); editProd=null; save(); } }}
-    ]));
-  });
-  if(!box.children.length) box.innerHTML='<div class="empty">No products yet. Start with your twenty fastest sellers.</div>';
-  $('itemlist').innerHTML=D.products.map(function(p){return '<option value="'+esc(p.name)+'">';}).join('');
-}
-function prodEditor(p){
-  var d=document.createElement('div'); d.className='editbox';
-  var t=document.createElement('div'); t.className='hint'; t.textContent='Editing '+p.name;
-  var fName=fieldEl('Product name','',p.name);
-  var fQty =fieldEl('How many pieces in one buy','200 sticks in one ream',p.qty,'number');
-  var fUnit=fieldEl('What you call one piece','stick, pack, kilo',p.unit||'piece');
-  var fCost=fieldEl('Total cost','what you paid for the whole buy',p.cost,'number');
-  var fPr  =fieldEl('Selling price','what you charge for one piece',p.price,'number');
-  var c=document.createElement('div'); c.className='calc';
-  var upd=function(){ c.innerHTML=calcText(fQty.input.value,fCost.input.value,fPr.input.value,fUnit.input.value.trim()); };
-  [fQty,fCost,fPr,fUnit].forEach(function(f){ f.input.oninput=upd; }); upd();
-  var ok=document.createElement('button'); ok.className='btn go'; ok.textContent='Save changes';
-  ok.onclick=function(){
-    p.name=fName.input.value.trim()||p.name;
-    p.qty=Number(fQty.input.value)||1;
-    p.unit=fUnit.input.value.trim()||'piece';
-    p.cost=Number(fCost.input.value)||0;
-    p.price=Number(fPr.input.value)||0;
-    editProd=null; save();
-  };
-  var no=document.createElement('button'); no.className='btn gh'; no.textContent='Cancel';
-  no.onclick=function(){ editProd=null; render(); };
-  [t,fName,fQty,fUnit,fCost,fPr,c,ok,no].forEach(function(e){ d.appendChild(e); });
-  return d;
-}
-
-/* ---------- count ---------- */
-function rCount(){
-  var lc=D.counts.length?D.counts[D.counts.length-1]:null;
-  $('lastCountMsg').textContent=lc
-    ? ('Last count '+dshow(lc.date)+', '+daysAgo(lc.date)+' days ago. Leave a box empty to keep the old number.')
-    : 'This is your first count. Write how many pieces are on the shelf right now.';
-  var box=$('countList'); box.innerHTML='';
-  D.products.forEach(function(p){
-    var d=document.createElement('div'); d.className='cnt';
-    var prev=lc?(Number(lc.qty[p.id])||0):null;
-    var n=document.createElement('div'); n.className='n';
-    var bought=lc?boughtAfter(p.id,lc.date):0;
-    n.innerHTML='<b>'+esc(p.name)+'</b><s>'+
-      (prev!=null?('was '+prev+(bought?', bought '+bought+' since, so '+(prev+bought)+' should be there':''))
-                 :('count in '+esc(p.unit||'piece')+'s'))+'</s>';
-    var i=document.createElement('input'); i.type='number'; i.inputMode='numeric'; i.dataset.id=p.id;
-    i.placeholder=prev!=null?String(prev):'0'; i.setAttribute('aria-label',p.name);
-    d.appendChild(n); d.appendChild(i); box.appendChild(d);
-  });
-  if(!box.children.length) box.innerHTML='<div class="empty">Add your products first.</div>';
-  var h=$('countHist'); h.innerHTML='';
-  D.counts.slice().reverse().slice(0,8).forEach(function(c){
-    var v=D.products.reduce(function(s,p){return s+(Number(c.qty[p.id])||0)*unitCost(p);},0);
-    h.appendChild(rowEl(dshow(c.date),Object.keys(c.qty).length+' products counted',P(v),'',[
-      {label:'Delete',danger:true,fn:function(){ if(confirm('Delete the count from '+dshow(c.date)+'?')){ D.counts=D.counts.filter(function(x){return x!==c;}); save(); } }}],true));
-  });
-  if(!h.children.length) h.innerHTML='<div class="empty">Nothing yet.</div>';
-}
-$('saveCount').onclick=function(){
-  var lc=D.counts.length?D.counts[D.counts.length-1]:null, qty={}, any=false;
-  D.products.forEach(function(p){ if(lc&&lc.qty[p.id]!=null) qty[p.id]=lc.qty[p.id]; });
-  Array.prototype.forEach.call($('countList').querySelectorAll('input'),function(i){
-    if(i.value!==''){ qty[i.dataset.id]=Number(i.value)||0; any=true; } });
-  if(!any){ note($('countMsg'),'Nothing entered yet.','err'); return; }
-  var d=today(), ex=D.counts.filter(function(c){return c.date===d;})[0];
-  if(ex) ex.qty=qty; else D.counts.push({date:d,qty:qty});
-  D.counts.sort(function(a,b){return a.date<b.date?-1:1;});
-  Array.prototype.forEach.call($('countList').querySelectorAll('input'),function(i){i.value='';});
-  note($('countMsg'),'Count saved. Your stock is worth '+P(stockValue())+'.','ok'); save();
-};
-
-/* ---------- buys ---------- */
-$('addBuy').onclick=function(){
-  var n=$('bName').value.trim();
-  if(!n){ note($('buyMsg'),'Enter the product.','err'); return; }
-  var q=Number($('bQty').value)||0, c=Number($('bCost').value)||0;
-  if(q<=0){ note($('buyMsg'),'Enter how many pieces you bought.','err'); return; }
-  var p=D.products.filter(function(x){return x.name.toLowerCase()===n.toLowerCase();})[0], isNew=false;
-  if(!p){ p={id:'p'+Date.now(),name:n,unit:'piece',qty:q,cost:c,price:0}; D.products.push(p); isNew=true; }
-  else if(c>0){ p.qty=q; p.cost=c; }
-  D.buys.push({date:today(),id:p.id,qty:q,cost:c});
-  $('bName').value='';$('bQty').value='';$('bCost').value='';
-  note($('buyMsg'), isNew
-    ? (n+' was added to your products. Open Products and set its selling price.')
-    : ('Saved. '+n+' now costs you '+P2(q>0?c/q:0)+' a piece.'),'ok');
-  save();
-};
-function rReorder(){
-  var box=$('reorder'); box.innerHTML='';
-  if(!period()){
-    $('reorderHint').textContent='This needs two counts. After your second count it tells you what is about to run out.';
-    box.innerHTML='<div class="empty">Waiting for your second count.</div>'; return;
-  }
-  var need=reorderLines();
-  $('reorderHint').textContent='Worked out from how fast each one actually sold and how much is left. Enough for two weeks.';
-  need.forEach(function(r){
-    box.appendChild(rowEl(r.p.name,
-      r.left+' left   \u00B7   sells '+r.rate.toFixed(1)+' a day   \u00B7   about '+Math.round(r.daysLeft)+' days to go',
-      r.buy+' pcs', r.daysLeft<4?'red':'',null,true));
-  });
-  if(!need.length) box.innerHTML='<div class="empty">Nothing is running low.</div>';
-}
-$('copyOrder').onclick=function(){
-  var lines=reorderLines().map(function(r){return r.p.name+' - '+r.buy+' pcs';});
-  if(!lines.length){ note($('buyMsg'),'Nothing to order yet.','err'); return; }
-  var txt='ORDER '+today()+'\n'+lines.join('\n');
-  if(navigator.clipboard&&navigator.clipboard.writeText)
-    navigator.clipboard.writeText(txt).then(function(){ note($('buyMsg'),'Copied. Paste it in your message.','ok'); })
-      .catch(function(){ window.prompt('Copy this:',txt); });
-  else window.prompt('Copy this:',txt);
-};
-
-function rBuys(){
-  rReorder();
-  var box=$('buyList'); box.innerHTML='';
-  D.buys.slice().reverse().slice(0,15).forEach(function(b){
-    var p=D.products.filter(function(x){return x.id===b.id;})[0];
-    var sub=dshow(b.date)+'   \u00B7   '+b.qty+' pieces   \u00B7   '+P2(b.qty>0?b.cost/b.qty:0)+' each';
-    box.appendChild(rowEl(p?p.name:'(deleted product)',sub,P(b.cost),'red',[
-      {label:'Delete',danger:true,fn:function(){ if(confirm('Delete this purchase?')){ D.buys=D.buys.filter(function(x){return x!==b;}); save(); } }}],true));
-  });
-  if(!box.children.length) box.innerHTML='<div class="empty">Nothing yet.</div>';
-  drawThumbs();
-}
-
-/* ---------- photos ---------- */
-function shrink(src){
-  return new Promise(function(res,rej){
-    var img=new Image(), url=null;
-    img.onload=function(){
-      var MAX=1000, w=img.width, h=img.height, s=Math.min(1,MAX/Math.max(w,h));
-      var c=document.createElement('canvas'); c.width=Math.round(w*s)||1; c.height=Math.round(h*s)||1;
-      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      if(url) URL.revokeObjectURL(url);
-      res(c.toDataURL('image/jpeg',0.6));
-    };
-    img.onerror=function(){ if(url) URL.revokeObjectURL(url); rej(new Error('bad image')); };
-    if(src instanceof Blob){ url=URL.createObjectURL(src); img.src=url; } else img.src=src;
-  });
-}
-function drawThumbs(){
-  var box=$('thumbs'); box.innerHTML='';
-  (D.photos||[]).slice().reverse().forEach(function(ph){
-    var d=document.createElement('div'); d.className='th';
-    var im=document.createElement('img'); im.src=ph.url; im.alt='Receipt from '+dshow(ph.date);
-    var x=document.createElement('button'); x.textContent='Delete';
-    x.onclick=function(){ if(confirm('Delete this photo?')){ D.photos=D.photos.filter(function(y){return y!==ph;}); save(); } };
-    d.appendChild(im); d.appendChild(x); box.appendChild(d);
-  });
-}
-$('filePick').onclick=function(){ $('fileIn').removeAttribute('capture'); $('fileIn').click(); };
-$('fileIn').onchange=function(e){
-  var files=Array.prototype.slice.call(e.target.files); e.target.value='';
-  if(!files.length) return;
-  note($('photoMsg'),'Saving...','');
-  Promise.all(files.map(shrink)).then(function(urls){
-    D.photos=(D.photos||[]).concat(urls.map(function(u){return {date:today(),url:u};}));
-    note($('photoMsg'),files.length+(files.length===1?' photo saved.':' photos saved.'),'ok'); save();
-  }).catch(function(){ note($('photoMsg'),'That image could not be read. Try another one.','err'); });
-};
-
+function fieldEl(label,hint,value,type){var d=document.createElement('div');d.className='fld';var l=document.createElement('label');l.innerHTML=esc(label)+(hint?'<em>'+esc(hint)+'</em>':'');var i=document.createElement('input');i.value=(value==null?'':value);if(type==='number'){i.type='number';i.inputMode='decimal';i.className='mono num';}d.appendChild(l);d.appendChild(i);d.input=i;return d;}
+function render(){rStore();rProducts();rCount();rBuys();rUtang();}
+function rStore(){var ld=lastDay(),pd=prevDay();$('hCash').textContent=P(cashNow());var split='';if(ld&&ld.wallets&&walletsTotal(ld.wallets)>0)split=P(billsTotal(ld.bills))+' cash, '+P(walletsTotal(ld.wallets))+' in apps. ';$('hCashSub').textContent=ld?(split+'Counted '+dshow(ld.date)+(pd&&pd.cash!=null?'. Before that '+P(pd.cash)+' on '+dshow(pd.date):'')):'Tap here to count your money';$('salesToday').textContent=P(salesOn(today()));$('salesTodaySub').textContent=D.days.some(function(x){return x.date===today();})?'Saved today':'Not saved yet today';$('salesMonth').textContent=P(salesMonth());$('salesMonthSub').textContent=D.days.filter(function(x){return x.date.slice(0,7)===today().slice(0,7);}).length+' days recorded';var sv=stockValue();$('tStock').textContent=P(sv);var lc=D.counts.length?D.counts[D.counts.length-1]:null;$('stockSub').textContent=lc?('Counted '+dshow(lc.date)):'Count the shelf to fill this in';var ut=utangTotal();$('tUtang').textContent=P(ut);var owing=D.utang.filter(function(u){return utangOf(u)>0;}).length;$('utangSub').textContent=owing?(owing+(owing===1?' person owes you':' people owe you')):'Nobody owes you yet';$('worth').textContent=P(cashNow()+sv+ut);rProfit();var log=$('dayLog');log.innerHTML='';D.days.slice().reverse().slice(0,14).forEach(function(x){if(editDay===x.date){log.appendChild(dayEditor(x));return;}var sub='Sales '+P(x.sales)+'   \u00B7   money '+P(x.cash);if(x.bills){var parts=[];DENOMS.forEach(function(d){if(x.bills[d])parts.push(x.bills[d]+'\u00D7'+d);});if(parts.length)sub+='   \u00B7   '+parts.join('  ');}if(x.wallets){var wp=[];WALLETS.forEach(function(w){if(x.wallets[w])wp.push(w+' '+P(x.wallets[w]));});if(wp.length)sub+='   \u00B7   '+wp.join('  ');}log.appendChild(rowEl(dshow(x.date),sub,null,'',[{label:'Edit',fn:function(){editDay=x.date;render();}},{label:'Delete',danger:true,fn:function(){if(confirm('Delete the record for '+dshow(x.date)+'?')){D.days=D.days.filter(function(y){return y!==x;});editDay=null;save();}}}],true));});if(!log.children.length)log.innerHTML='<div class="empty">Nothing yet. Save your first day above.</div>';}
+function rProfit(){var pd=period(),box=$('pnl'),best=$('best'),dead=$('dead'),chk=$('pnlCheck');box.innerHTML='';best.innerHTML='';dead.innerHTML='';chk.innerHTML='';if(!pd){$('pnlHint').textContent='This needs two counts. Count the shelf today, then count again in a month. After the second count this fills in by itself.';box.innerHTML='<div class="empty">Waiting for your second count.</div>';best.innerHTML='<div class="empty">Waiting for your second count.</div>';dead.innerHTML='<div class="empty">Waiting for your second count.</div>';return;}$('pnlHint').textContent=dshow(pd.from)+' to '+dshow(pd.to)+', '+pd.n+' days. Worked out from your counts and your purchases, not from what you remember.';var m=pd.revenue?Math.round(pd.profit/pd.revenue*100):0;box.appendChild(rowEl('Revenue','what you sold',P(pd.revenue),'',null,true));box.appendChild(rowEl('Cost of what you sold','what that stock cost you',P(pd.cogs),'',null,true));box.appendChild(rowEl('Gross profit','',P(pd.profit),pd.profit>=0?'gre':'red',null,true));box.appendChild(rowEl('Margin','',m+'%','',null,true));box.appendChild(rowEl('Profit a day','',P(pd.profit/pd.n),'',null,true));var rec=recordedSales(pd.from,pd.to);if(rec>0){var diff=rec-pd.revenue;chk.innerHTML='You wrote down <b>'+P(rec)+'</b> of sales in this period. The shelf says you sold <b>'+P(pd.revenue)+'</b>.'+(Math.abs(diff)<=pd.revenue*0.03?' Those agree. Your books are clean.':' That is a gap of <s>'+P(Math.abs(diff))+'</s>. '+(diff<0?'Stock left the shelf that was never written down. Check for utang you forgot to record, giveaways, spoilage, or missing stock.':'You wrote down more sales than the shelf can explain. Check for a miscount or a purchase you did not enter.'));}else{chk.innerHTML='Save your sales at closing each day and this will cross-check your shelf against your notebook.';}pd.rows.filter(function(r){return r.sold>0;}).sort(function(a,b){return b.profit-a.profit;}).slice(0,8).forEach(function(r){best.appendChild(rowEl(r.p.name,r.sold+' '+(r.p.unit||'piece')+(r.sold===1?'':'s')+' sold   \u00B7   '+r.rate.toFixed(1)+' a day   \u00B7   '+P(r.revenue)+' in sales',P(r.profit),'gre',null,true));});if(!best.children.length)best.innerHTML='<div class="empty">Nothing sold in this period.</div>';var stuck=0;pd.rows.filter(function(r){return r.sold===0&&onHand(r.p.id)>0;}).forEach(function(r){var v=onHand(r.p.id)*unitCost(r.p);stuck+=v;dead.appendChild(rowEl(r.p.name,onHand(r.p.id)+' still on the shelf, none sold',P(v),'red',null,true));});if(!dead.children.length)dead.innerHTML='<div class="empty">Nothing is asleep. Everything moved.</div>';else{var t=document.createElement('div');t.className='hint';t.style.paddingTop='8px';t.textContent=P(stuck)+' of your money is sitting in stock that did not sell. Stop reordering these.';dead.appendChild(t);}}
+function dayEditor(x){var d=document.createElement('div');d.className='editbox';var t=document.createElement('div');t.className='hint';t.textContent='Editing '+dshow(x.date);var s=fieldEl('Sales that day','',x.sales,'number');var c=fieldEl('Cash counted','',x.cash,'number');var ok=document.createElement('button');ok.className='btn go';ok.textContent='Save changes';ok.onclick=function(){x.sales=Number(s.input.value)||0;var nc=Number(c.input.value)||0;if(nc!==x.cash){delete x.bills;delete x.wallets;}x.cash=nc;editDay=null;save();};var no=document.createElement('button');no.className='btn gh';no.textContent='Cancel';no.onclick=function(){editDay=null;render();};d.appendChild(t);d.appendChild(s);d.appendChild(c);d.appendChild(ok);d.appendChild(no);return d;}
+$('saveDay').onclick=function(){var s=num('fSales'),c=num('fCash');if(s===null&&c===null){note($('dayMsg'),'Enter your sales, or the cash you counted, or both.','err');return;}var d=today(),ex=D.days.filter(function(x){return x.date===d;})[0];if(!ex){ex={date:d,sales:0,cash:0};D.days.push(ex);}if(s!==null)ex.sales=s;if(c!==null){if(c!==ex.cash){delete ex.bills;delete ex.wallets;}ex.cash=c;}D.days.sort(function(a,b){return a.date<b.date?-1:1;});$('fSales').value='';$('fCash').value='';note($('dayMsg'),'Saved. Sales '+P(ex.sales)+', cash '+P(ex.cash)+'.','ok');save();};
+function calcText(qty,cost,price,unit){qty=Number(qty)||0;cost=Number(cost)||0;price=Number(price)||0;unit=unit||'piece';if(!qty)return'Fill in the pieces and the total cost, and the numbers appear here.';if(!cost)return qty+' '+unit+'s. Now fill in the total cost.';var uc=cost/qty;var t='One '+unit+' costs you <b>'+P2(uc)+'</b>.';if(price>0){var each=price-uc,m=Math.round(each/price*100),tot=each*qty;t+=' You sell at '+P2(price)+', so you earn <b>'+P2(each)+'</b> on every '+unit+(m<0?' which means you are <s>losing money on this one</s>.':', a margin of <b>'+m+'%</b>.')+'<br>The whole buy costs '+P(cost)+' and sells for '+P(price*qty)+', so your profit on it is <b>'+P(tot)+'</b>.';}else{t+=' Now fill in the selling price to see your profit.';}return t;}
+function bindCalc(){var f=function(){$('pCalc').innerHTML=calcText($('pQty').value,$('pCost').value,$('pPrice').value,$('pUnit').value.trim());};['pQty','pCost','pPrice','pUnit'].forEach(function(id){$(id).oninput=f;});f();var g=function(){var q=Number($('bQty').value)||0,c=Number($('bCost').value)||0;if(!q||!c){$('bCalc').innerHTML='Fill in the pieces and the total cost, and the cost of one piece appears here.';return;}var nm=$('bName').value.trim();var p=D.products.filter(function(x){return x.name.toLowerCase()===nm.toLowerCase();})[0];var t='That is <b>'+P2(c/q)+'</b> for one piece.';if(p&&p.price>0){var each=p.price-c/q;t+=' You sell at '+P2(p.price)+', so you earn <b>'+P2(each)+'</b> each and <b>'+P(each*q)+'</b> on this whole buy.';}$('bCalc').innerHTML=t;};['bQty','bCost','bName'].forEach(function(id){$(id).oninput=g;});g();}
+$('addProd').onclick=function(){var n=$('pName').value.trim();if(!n){note($('prodMsg'),'Enter the product name.','err');return;}var q=Number($('pQty').value)||0;if(q<=0){note($('prodMsg'),'Enter how many pieces are in one buy. If you buy one at a time, enter 1.','err');return;}D.products.push({id:'p'+Date.now(),name:n,unit:$('pUnit').value.trim()||'piece',qty:q,cost:Number($('pCost').value)||0,price:Number($('pPrice').value)||0});['pName','pQty','pUnit','pCost','pPrice'].forEach(function(id){$(id).value='';});$('pCalc').innerHTML=calcText(0,0,0,'');note($('prodMsg'),'Added '+n+'.','ok');save();$('pName').focus();};
+function rProducts(){var box=$('prodList');box.innerHTML='';D.products.slice().sort(function(a,b){return a.name.localeCompare(b.name);}).forEach(function(p){if(editProd===p.id){box.appendChild(prodEditor(p));return;}var u=p.unit||'piece';var sub=p.qty+' '+u+(p.qty===1?'':'s')+' for '+P(p.cost)+'   \u00B7   '+P2(unitCost(p))+' each';if(p.price>0)sub+='   \u00B7   sell '+P2(p.price)+'   \u00B7   earn '+P2(profitEach(p))+' each';box.appendChild(rowEl(p.name,sub,(p.price>0?marginPct(p)+'%':'set price'),(p.price>0?(profitEach(p)>=0?'gre':'red'):''),[{label:'Edit',fn:function(){editProd=p.id;render();window.scrollTo(0,0);}},{label:'Delete',danger:true,fn:function(){if(confirm('Delete '+p.name+'?')){D.products=D.products.filter(function(x){return x.id!==p.id;});editProd=null;save();}}}]));});if(!box.children.length)box.innerHTML='<div class="empty">No products yet. Start with your twenty fastest sellers.</div>';$('itemlist').innerHTML=D.products.map(function(p){return'<option value="'+esc(p.name)+'">';}).join('');}
+function prodEditor(p){var d=document.createElement('div');d.className='editbox';var t=document.createElement('div');t.className='hint';t.textContent='Editing '+p.name;var fName=fieldEl('Product name','',p.name);var fQty=fieldEl('How many pieces in one buy','200 sticks in one ream',p.qty,'number');var fUnit=fieldEl('What you call one piece','stick, pack, kilo',p.unit||'piece');var fCost=fieldEl('Total cost','what you paid for the whole buy',p.cost,'number');var fPr=fieldEl('Selling price','what you charge for one piece',p.price,'number');var c=document.createElement('div');c.className='calc';var upd=function(){c.innerHTML=calcText(fQty.input.value,fCost.input.value,fPr.input.value,fUnit.input.value.trim());};[fQty,fCost,fPr,fUnit].forEach(function(f){f.input.oninput=upd;});upd();var ok=document.createElement('button');ok.className='btn go';ok.textContent='Save changes';ok.onclick=function(){p.name=fName.input.value.trim()||p.name;p.qty=Number(fQty.input.value)||1;p.unit=fUnit.input.value.trim()||'piece';p.cost=Number(fCost.input.value)||0;p.price=Number(fPr.input.value)||0;editProd=null;save();};var no=document.createElement('button');no.className='btn gh';no.textContent='Cancel';no.onclick=function(){editProd=null;render();};[t,fName,fQty,fUnit,fCost,fPr,c,ok,no].forEach(function(e){d.appendChild(e);});return d;}
+function rCount(){var lc=D.counts.length?D.counts[D.counts.length-1]:null;$('lastCountMsg').textContent=lc?('Last count '+dshow(lc.date)+', '+daysAgo(lc.date)+' days ago. Leave a box empty to keep the old number.'):'This is your first count. Write how many pieces are on the shelf right now.';var box=$('countList');box.innerHTML='';D.products.forEach(function(p){var d=document.createElement('div');d.className='cnt';var prev=lc?(Number(lc.qty[p.id])||0):null;var n=document.createElement('div');n.className='n';var bought=lc?boughtAfter(p.id,lc.date):0;n.innerHTML='<b>'+esc(p.name)+'</b><s>'+(prev!=null?('was '+prev+(bought?', bought '+bought+' since, so '+(prev+bought)+' should be there':'')):('count in '+esc(p.unit||'piece')+'s'))+'</s>';var i=document.createElement('input');i.type='number';i.inputMode='numeric';i.dataset.id=p.id;i.placeholder=prev!=null?String(prev):'0';i.setAttribute('aria-label',p.name);d.appendChild(n);d.appendChild(i);box.appendChild(d);});if(!box.children.length)box.innerHTML='<div class="empty">Add your products first.</div>';var h=$('countHist');h.innerHTML='';D.counts.slice().reverse().slice(0,8).forEach(function(c){var v=D.products.reduce(function(s,p){return s+(Number(c.qty[p.id])||0)*unitCost(p);},0);h.appendChild(rowEl(dshow(c.date),Object.keys(c.qty).length+' products counted',P(v),'',[{label:'Delete',danger:true,fn:function(){if(confirm('Delete the count from '+dshow(c.date)+'?')){D.counts=D.counts.filter(function(x){return x!==c;});save();}}}],true));});if(!h.children.length)h.innerHTML='<div class="empty">Nothing yet.</div>';}
+$('saveCount').onclick=function(){var lc=D.counts.length?D.counts[D.counts.length-1]:null,qty={},any=false;D.products.forEach(function(p){if(lc&&lc.qty[p.id]!=null)qty[p.id]=lc.qty[p.id];});Array.prototype.forEach.call($('countList').querySelectorAll('input'),function(i){if(i.value!==''){qty[i.dataset.id]=Number(i.value)||0;any=true;}});if(!any){note($('countMsg'),'Nothing entered yet.','err');return;}var d=today(),ex=D.counts.filter(function(c){return c.date===d;})[0];if(ex)ex.qty=qty;else D.counts.push({date:d,qty:qty});D.counts.sort(function(a,b){return a.date<b.date?-1:1;});Array.prototype.forEach.call($('countList').querySelectorAll('input'),function(i){i.value='';});note($('countMsg'),'Count saved. Your stock is worth '+P(stockValue())+'.','ok');save();};
+$('addBuy').onclick=function(){var n=$('bName').value.trim();if(!n){note($('buyMsg'),'Enter the product.','err');return;}var q=Number($('bQty').value)||0,c=Number($('bCost').value)||0;if(q<=0){note($('buyMsg'),'Enter how many pieces you bought.','err');return;}var p=D.products.filter(function(x){return x.name.toLowerCase()===n.toLowerCase();})[0],isNew=false;if(!p){p={id:'p'+Date.now(),name:n,unit:'piece',qty:q,cost:c,price:0};D.products.push(p);isNew=true;}else if(c>0){p.qty=q;p.cost=c;}D.buys.push({date:today(),id:p.id,qty:q,cost:c});$('bName').value='';$('bQty').value='';$('bCost').value='';note($('buyMsg'),isNew?(n+' was added to your products. Open Products and set its selling price.'):('Saved. '+n+' now costs you '+P2(q>0?c/q:0)+' a piece.'),'ok');save();};
+function rReorder(){var box=$('reorder');box.innerHTML='';if(!period()){$('reorderHint').textContent='This needs two counts. After your second count it tells you what is about to run out.';box.innerHTML='<div class="empty">Waiting for your second count.</div>';return;}var need=reorderLines();$('reorderHint').textContent='Worked out from how fast each one actually sold and how much is left. Enough for two weeks.';need.forEach(function(r){box.appendChild(rowEl(r.p.name,r.left+' left   \u00B7   sells '+r.rate.toFixed(1)+' a day   \u00B7   about '+Math.round(r.daysLeft)+' days to go',r.buy+' pcs',r.daysLeft<4?'red':'',null,true));});if(!need.length)box.innerHTML='<div class="empty">Nothing is running low.</div>';}
+$('copyOrder').onclick=function(){var lines=reorderLines().map(function(r){return r.p.name+' - '+r.buy+' pcs';});if(!lines.length){note($('buyMsg'),'Nothing to order yet.','err');return;}var txt='ORDER '+today()+'\n'+lines.join('\n');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){note($('buyMsg'),'Copied. Paste it in your message.','ok');}).catch(function(){window.prompt('Copy this:',txt);});else window.prompt('Copy this:',txt);};
+function rBuys(){rReorder();var box=$('buyList');box.innerHTML='';D.buys.slice().reverse().slice(0,15).forEach(function(b){var p=D.products.filter(function(x){return x.id===b.id;})[0];var sub=dshow(b.date)+'   \u00B7   '+b.qty+' pieces   \u00B7   '+P2(b.qty>0?b.cost/b.qty:0)+' each';box.appendChild(rowEl(p?p.name:'(deleted product)',sub,P(b.cost),'red',[{label:'Delete',danger:true,fn:function(){if(confirm('Delete this purchase?')){D.buys=D.buys.filter(function(x){return x!==b;});save();}}}],true));});if(!box.children.length)box.innerHTML='<div class="empty">Nothing yet.</div>';drawThumbs();}
+function shrink(src){return new Promise(function(res,rej){var img=new Image(),url=null;img.onload=function(){var MAX=1000,w=img.width,h=img.height,s=Math.min(1,MAX/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*s)||1;c.height=Math.round(h*s)||1;c.getContext('2d').drawImage(img,0,0,c.width,c.height);if(url)URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.6));};img.onerror=function(){if(url)URL.revokeObjectURL(url);rej(new Error('bad image'));};if(src instanceof Blob){url=URL.createObjectURL(src);img.src=url;}else img.src=src;});}
+function drawThumbs(){var box=$('thumbs');box.innerHTML='';(D.photos||[]).slice().reverse().forEach(function(ph){var d=document.createElement('div');d.className='th';var im=document.createElement('img');im.src=ph.url;im.alt='Receipt from '+dshow(ph.date);var x=document.createElement('button');x.textContent='Delete';x.onclick=function(){if(confirm('Delete this photo?')){D.photos=D.photos.filter(function(y){return y!==ph;});save();}};d.appendChild(im);d.appendChild(x);box.appendChild(d);});}
+$('filePick').onclick=function(){$('fileIn').removeAttribute('capture');$('fileIn').click();};
+$('fileIn').onchange=function(e){var files=Array.prototype.slice.call(e.target.files);e.target.value='';if(!files.length)return;note($('photoMsg'),'Saving...','');Promise.all(files.map(shrink)).then(function(urls){D.photos=(D.photos||[]).concat(urls.map(function(u){return{date:today(),url:u};}));note($('photoMsg'),files.length+(files.length===1?' photo saved.':' photos saved.'),'ok');save();}).catch(function(){note($('photoMsg'),'That image could not be read. Try another one.','err');});};
 var camStream=null;
-$('camBtn').onclick=function(){
-  if(!secure||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    $('fileIn').setAttribute('capture','environment'); $('fileIn').click();
-    note($('photoMsg'),'Opening your phone camera app.',''); return; }
-  $('mCamera').classList.add('on');
-  note($('camMsg'),'Starting the camera...','');
-  $('camMsg').innerHTML='<span class="spin"></span>Starting the camera...';
-  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false})
-    .then(function(st){
-      camStream=st;
-      var v=$('camVideo');
-      v.srcObject=st;
-      var go=function(){ v.play().then(function(){ note($('camMsg'),'Camera is on. Point it at the receipt.',''); })
-                          .catch(function(){ note($('camMsg'),'Tap the picture once to start it.',''); }); };
-      if(v.readyState>=1) go(); else v.onloadedmetadata=go;
-    })
-    .catch(function(err){
-      closeCam();
-      $('fileIn').setAttribute('capture','environment'); $('fileIn').click();
-      note($('photoMsg'),camError(err)+' Opening your phone camera app instead.','');
-    });
-};
-function camError(err){
-  var n=(err&&err.name)||'';
-  if(location.protocol==='file:') return 'The camera only works from a web address. Open the app from your github.io link, not from a downloaded file.';
-  if(n==='NotAllowedError') return 'The camera is blocked. Tap the lock icon next to the web address, allow Camera, then try again.';
-  if(n==='NotFoundError'||n==='OverconstrainedError') return 'No camera found on this device. Use Choose from gallery instead.';
-  if(n==='NotReadableError') return 'Another app is already using the camera. Close it and try again.';
-  return 'The camera did not open. '+((err&&err.message)||n);
-}
-function closeCam(){
-  if(camStream){ camStream.getTracks().forEach(function(t){t.stop();}); camStream=null; }
-  var v=$('camVideo'); v.pause(); v.srcObject=null;
-  $('camMsg').textContent=''; $('mCamera').classList.remove('on');
-}
-$('camClose').onclick=closeCam;
-$('camVideo').onclick=function(){ $('camVideo').play().catch(function(){}); };
-$('camSnap').onclick=function(){
-  var v=$('camVideo');
-  if(!v.videoWidth){ note($('camMsg'),'The picture has not started yet. Wait a moment, or tap the black area once.','err'); return; }
-  var c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight;
-  c.getContext('2d').drawImage(v,0,0);
-  shrink(c.toDataURL('image/jpeg',0.9)).then(function(u){
-    D.photos=(D.photos||[]).concat([{date:today(),url:u}]);
-    closeCam(); note($('photoMsg'),'Photo saved.','ok'); save();
-  });
-};
-
-/* ---------- utang ---------- */
-function findUtang(name){
-  var n=name.trim().toUpperCase();
-  return D.utang.filter(function(u){return u.name===n;})[0];
-}
-function writeUtang(sign){
-  var n=$('uName').value.trim();
-  if(!n){ note($('uMsg'),'Enter the name.','err'); return; }
-  var a=Number($('uAmt').value)||0;
-  if(a<=0){ note($('uMsg'),'Enter the amount.','err'); return; }
-  var u=findUtang(n);
-  if(!u){ u={id:'u'+Date.now(),name:n.toUpperCase(),lines:[]}; D.utang.push(u); }
-  u.lines.push({date:today(),item:(sign<0?'Bayad':($('uItem').value.trim()||'Utang')),amount:sign*a});
-  $('uItem').value=''; $('uAmt').value='';
-  note($('uMsg'), u.name+(sign<0?' paid '+P(a)+'. ':' now owes ')+(sign<0?'Balance now '+P(utangOf(u))+'.':P(utangOf(u))+'.'),'ok');
-  save();
-}
-$('uCharge').onclick=function(){ writeUtang(1); };
-$('uPay').onclick=function(){ writeUtang(-1); };
-function rUtang(){
-  var t=utangTotal();
-  $('uTotal').textContent=P(t);
-  var owing=D.utang.filter(function(u){return utangOf(u)>0;}).length;
-  $('uSub').textContent=owing?(owing+(owing===1?' person owes you':' people owe you')):'Nobody owes you yet';
-  $('utanglist').innerHTML=D.utang.map(function(u){return '<option value="'+esc(u.name)+'">';}).join('');
-  var box=$('uList'); box.innerHTML='';
-  D.utang.slice().sort(function(a,b){return utangOf(b)-utangOf(a);}).forEach(function(u){
-    if(editUtang===u.id){ box.appendChild(utangEditor(u)); return; }
-    var bal=utangOf(u), last=(u.lines||[]).length?u.lines[u.lines.length-1]:null;
-    box.appendChild(rowEl(u.name, last?('last '+dshow(last.date)+'   \u00B7   '+u.lines.length+' lines'):'no lines yet',
-      P(bal), bal>0?'red':'gre',[
-      {label:(openUtang===u.id?'Close':'Open'),keep:true,fn:function(){ openUtang=(openUtang===u.id?null:u.id); render(); }},
-      {label:'Edit',fn:function(){ editUtang=u.id; render(); }},
-      {label:'Delete',danger:true,fn:function(){ if(confirm('Remove '+u.name+' from the app? Your paper book is not affected.')){ D.utang=D.utang.filter(function(x){return x.id!==u.id;}); openUtang=null; save(); } }}
-    ]));
-    if(openUtang===u.id) box.appendChild(utangLines(u));
-  });
-  if(!box.children.length) box.innerHTML='<div class="empty">Nobody owes you yet.</div>';
-}
-function utangLines(u){
-  var d=document.createElement('div'); d.className='sub-open';
-  (u.lines||[]).slice().reverse().forEach(function(l){
-    d.appendChild(rowEl((Number(l.amount)<0?'Bayad':(l.item||'Utang')),dshow(l.date),
-      (Number(l.amount)<0?'-':'')+P(Math.abs(Number(l.amount)||0)),
-      Number(l.amount)<0?'gre':'',[
-      {label:'Delete',danger:true,fn:function(){ if(confirm('Delete this line?')){ u.lines=u.lines.filter(function(y){return y!==l;}); save(); } }}],true));
-  });
-  if(!(u.lines||[]).length) d.innerHTML='<div class="empty">No lines yet.</div>';
-  return d;
-}
-function utangEditor(u){
-  var d=document.createElement('div'); d.className='editbox';
-  var t=document.createElement('div'); t.className='hint'; t.textContent='Editing '+u.name;
-  var fn=fieldEl('Name','',u.name);
-  var fb=fieldEl('Balance they owe now','this replaces all the lines with one starting balance',utangOf(u),'number');
-  var ok=document.createElement('button'); ok.className='btn go'; ok.textContent='Save changes';
-  ok.onclick=function(){
-    u.name=(fn.input.value.trim()||u.name).toUpperCase();
-    var b=Number(fb.input.value)||0;
-    if(b!==utangOf(u)) u.lines=[{date:today(),item:'Starting balance',amount:b}];
-    editUtang=null; save();
-  };
-  var no=document.createElement('button'); no.className='btn gh'; no.textContent='Cancel';
-  no.onclick=function(){ editUtang=null; render(); };
-  [t,fn,fb,ok,no].forEach(function(e){ d.appendChild(e); });
-  return d;
-}
-$('uCopy').onclick=function(){
-  var lines=D.utang.filter(function(u){return utangOf(u)!==0;})
-    .sort(function(a,b){return utangOf(b)-utangOf(a);})
-    .map(function(u){ return u.name+' - '+utangOf(u); });
-  if(!lines.length){ note($('uMsg'),'Nothing to copy yet.','err'); return; }
-  var txt='UTANG '+today()+'\n'+lines.join('\n')+'\nTOTAL '+utangTotal();
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){ note($('uMsg'),'Copied. Paste it in your message.','ok'); })
-      .catch(function(){ window.prompt('Copy this:',txt); });
-  } else window.prompt('Copy this:',txt);
-};
-
-/* ---------- cash count by bills and wallets ---------- */
-var DENOMS=[1000,500,200,100,50,20,10,5,1];
-var WALLETS=['GCash','Maya','GoTyme','Wise'];
-function denomTotal(){
-  var s=DENOMS.reduce(function(t,d){
-    var el=document.querySelector('#denomList input[data-den="'+d+'"]');
-    return t+d*(el?(Number(el.value)||0):0);
-  },0);
-  WALLETS.forEach(function(w){
-    var el=document.querySelector('#walletList input[data-wal="'+w+'"]');
-    s+=el?(Number(el.value)||0):0;
-  });
-  return s;
-}
-function billsTotal(bills){ return DENOMS.reduce(function(s,d){return s+d*(bills&&bills[d]||0);},0); }
-function walletsTotal(w){ return WALLETS.reduce(function(s,k){return s+(w&&Number(w[k])||0);},0); }
-function openCashCount(){
-  var box=$('denomList'); box.innerHTML='';
-  var last=lastDay()||{};
-  var saved=last.bills||{}, savedW=last.wallets||{};
-  var upd=function(){ $('denomTotal').innerHTML='Total counted: <b>'+P(denomTotal())+'</b>'; };
-  DENOMS.forEach(function(d){
-    var row=document.createElement('div'); row.className='den';
-    var lab=document.createElement('div'); lab.className='d'; lab.textContent='\u20B1'+d.toLocaleString();
-    var inp=document.createElement('input'); inp.type='number'; inp.inputMode='numeric';
-    inp.placeholder='0'; inp.dataset.den=d; inp.setAttribute('aria-label','\u20B1'+d+' pieces');
-    if(saved[d]) inp.value=saved[d];
-    var x=document.createElement('div'); x.className='x';
-    x.textContent=saved[d]?('= '+P(d*saved[d])):'';
-    inp.oninput=function(){
-      x.textContent=(Number(inp.value)||0)?('= '+P(d*(Number(inp.value)||0))):'';
-      upd();
-    };
-    row.appendChild(lab); row.appendChild(inp); row.appendChild(x); box.appendChild(row);
-  });
-  var wbox=$('walletList'); wbox.innerHTML='';
-  WALLETS.forEach(function(w){
-    var row=document.createElement('div'); row.className='den';
-    var lab=document.createElement('div'); lab.className='d'; lab.style.flexBasis='90px'; lab.style.fontFamily='inherit'; lab.style.fontSize='14px'; lab.textContent=w;
-    var inp=document.createElement('input'); inp.type='number'; inp.inputMode='decimal';
-    inp.placeholder='0'; inp.dataset.wal=w; inp.style.flex='1'; inp.setAttribute('aria-label',w+' balance');
-    if(savedW[w]) inp.value=savedW[w];
-    var x=document.createElement('div'); x.className='x'; x.style.flex='0 0 20px'; x.textContent='';
-    inp.oninput=upd;
-    row.appendChild(lab); row.appendChild(inp); row.appendChild(x); wbox.appendChild(row);
-  });
-  upd();
-  $('mCash').classList.add('on');
-  var first=box.querySelector('input'); if(first) first.focus();
-}
-$('cashHero').onclick=openCashCount;
-$('cashHero').onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCashCount(); } };
-$('denomClose').onclick=function(){ $('mCash').classList.remove('on'); };
-$('denomSave').onclick=function(){
-  var bills={}, wallets={};
-  DENOMS.forEach(function(d){
-    var el=document.querySelector('#denomList input[data-den="'+d+'"]');
-    var n=Number(el&&el.value)||0; if(n) bills[d]=n;
-  });
-  WALLETS.forEach(function(w){
-    var el=document.querySelector('#walletList input[data-wal="'+w+'"]');
-    var n=Number(el&&el.value)||0; if(n) wallets[w]=n;
-  });
-  var total=billsTotal(bills)+walletsTotal(wallets);
-  var d=today(), ex=D.days.filter(function(x){return x.date===d;})[0];
-  if(!ex){ ex={date:d,sales:0,cash:0}; D.days.push(ex); }
-  ex.cash=total; ex.bills=bills; ex.wallets=wallets;
-  D.days.sort(function(a,b){return a.date<b.date?-1:1;});
-  $('mCash').classList.remove('on');
-  note($('dayMsg'),'Money on hand is now '+P(total)+
-    (walletsTotal(wallets)?' ('+P(billsTotal(bills))+' cash, '+P(walletsTotal(wallets))+' in apps).':'.'),'ok');
-  save();
-};
-
-/* ---------- notes and voice ---------- */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, micNow=null;
-var secure=(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
-
-/* Every Android keyboard has its own microphone key. It handles more languages
-   than the browser does and it works from a downloaded file. That is the
-   fallback whenever the browser engine is not available. */
-function keyboardFallback(input,msgId,lead){
-  if(input) input.focus();
-  note($(msgId),(lead?lead+' ':'')+'Use the microphone key on your keyboard instead. Tap the box, then tap the microphone next to the space bar and talk.','err');
-}
-function voiceLang(){ var s=$('voiceLang'); return (s&&s.value)||'fil-PH'; }
-function firstNumber(t){ var m=String(t).replace(/,/g,'').match(/-?\d+(?:\.\d+)?/); return m?m[0]:''; }
-
-function startMic(btn){
-  var input=$(btn.dataset.mic), msgId=btn.dataset.msg, isNum=(btn.dataset.num==='1');
-  if(micNow&&rec){ rec.stop(); return; }
-  if(!SR){ keyboardFallback(input,msgId,'This browser has no voice typing.'); return; }
-  if(!secure){ keyboardFallback(input,msgId,'Voice typing needs the app opened from your github.io link, not from a downloaded file.'); return; }
-  rec=new SR(); rec.lang=voiceLang(); rec.interimResults=true; rec.continuous=false;
-  var heard='', failed=false;
-  micNow=btn;
-  rec.onstart=function(){ btn.classList.add('live'); btn.textContent='STOP';
-    $(msgId).className='status'; $(msgId).innerHTML='<span class="spin"></span>Listening. Speak now.'; };
-  rec.onresult=function(e){
-    var interim='';
-    for(var i=e.resultIndex;i<e.results.length;i++){
-      if(e.results[i].isFinal) heard+=e.results[i][0].transcript; else interim+=e.results[i][0].transcript; }
-    var txt=(heard+interim).trim();
-    input.value=isNum?firstNumber(txt):txt;
-    input.dispatchEvent(new Event('input',{bubbles:true}));
-  };
-  rec.onerror=function(e){
-    failed=true;
-    if(e.error==='not-allowed'||e.error==='service-not-allowed')
-      keyboardFallback(input,msgId,'The microphone is blocked for this site. Tap the lock icon next to the web address and allow Microphone, or skip it:');
-    else if(e.error==='audio-capture')
-      keyboardFallback(input,msgId,'No microphone found here.');
-    else if(e.error==='network')
-      keyboardFallback(input,msgId,'Voice typing needs a signal. It does not work offline.');
-    else if(e.error==='language-not-supported')
-      keyboardFallback(input,msgId,'That language is not available in this browser. Change it in Settings.');
-    else if(e.error==='no-speech')
-      note($(msgId),'Nothing was heard. Press MIC and talk closer to the phone.','err');
-    else if(e.error!=='aborted')
-      keyboardFallback(input,msgId,'Voice stopped.');
-  };
-  rec.onend=function(){
-    micNow=null; btn.classList.remove('live'); btn.textContent='MIC';
-    if(failed) return;
-    if(input.value.trim()) note($(msgId),'Check the words, then save.','ok');
-    else note($(msgId),'Nothing was heard. Press MIC and talk closer to the phone.','err');
-  };
-  try{ rec.start(); }catch(err){ micNow=null; keyboardFallback(input,msgId,'Could not start the microphone.'); }
-}
-Array.prototype.forEach.call(document.querySelectorAll('button.mic'),function(b){
-  b.onclick=function(){ startMic(b); };
-});
-
-/* ---------- settings ---------- */
-$('gear').onclick=function(){ $('mSettings').classList.add('on'); };
-$('closeSettings').onclick=function(){ $('mSettings').classList.remove('on'); };
-$('storeName').onchange=function(){ D.store=$('storeName').value.trim(); $('brand').textContent=D.store||'Listahan'; save(); };
-$('voiceLang').onchange=function(){ D.voiceLang=$('voiceLang').value; save(); };
-$('backup').onclick=function(){
-  var blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
-  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download='listahan-backup-'+today()+'.json'; a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-  note($('setMsg'),'Backup downloaded.','ok');
-};
-$('restore').onclick=function(){ $('restoreFile').click(); };
-$('restoreFile').onchange=function(e){
-  var f=e.target.files[0]; e.target.value=''; if(!f) return;
-  var r=new FileReader();
-  r.onload=function(ev){
-    try{ var o=JSON.parse(ev.target.result);
-      if(!o||!o.products){ note($('setMsg'),'That file is not a Listahan backup.','err'); return; }
-      D=Object.assign({products:[],counts:[],buys:[],days:[],utang:[],notes:[],photos:[],store:''},o);
-      note($('setMsg'),'Restored.','ok'); save();
-    }catch(err){ note($('setMsg'),'That file could not be read.','err'); }
-  };
-  r.readAsText(f);
-};
-$('wipe').onclick=function(){
-  if(!confirm('Delete everything in the app? Your paper book is not affected.')) return;
-  D={products:[],counts:[],buys:[],days:[],utang:[],notes:[],photos:[],store:''};
-  editProd=editDay=editUtang=openUtang=null;
-  note($('setMsg'),'Everything deleted.','ok'); save();
-};
-
-/* ---------- nav ---------- */
-Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){
-  b.onclick=function(){
-    Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(x){x.classList.toggle('on',x===b);});
-    Array.prototype.forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id==='s-'+b.dataset.t);});
-    window.scrollTo(0,0);
-  };
-});
-Array.prototype.forEach.call(document.querySelectorAll('.modal'),function(m){
-  m.addEventListener('click',function(e){ if(e.target===m){ if(m.id==='mCamera') closeCam(); else m.classList.remove('on'); } });
-});
-
-/* ---------- boot and migration ---------- */
-(function boot(){
-  var raw=S.get('listahan.v3');
-  if(raw){ try{ D=Object.assign(D,JSON.parse(raw)); }catch(e){} }
-  else{
-    var v2=S.get('listahan.v2'), v1=S.get('db'), o=null;
-    try{ o=JSON.parse(v2||v1||'null'); }catch(e){}
-    if(o){
-      D.products=(o.products||[]).map(function(p){
-        return {id:p.id,name:p.name,unit:p.unit||'piece',qty:Number(p.qty)||1,
-                cost:Number(p.cost)||0,price:Number(p.price)||0}; });
-      D.counts=o.counts||o.count||[];
-      D.buys=o.buys||[];
-      D.days=(o.cash||[]).map(function(x){ return {date:x.date,sales:0,cash:Number(x.amt)||0}; });
-      D.notes=(o.notes||o.entries||[]).filter(function(e){return e&&e.text&&!/^error:/i.test(e.text);});
-      D.photos=o.photos||[];
-      D.store=o.store||'';
-    }
-  }
-  if(!D.photos) D.photos=[];
-  if(!D.utang) D.utang=[];
-  D.notes=(D.notes||[]).filter(function(e){return e&&e.text&&!/^error:/i.test(e.text);});
-  $('storeName').value=D.store||'';
-  if(D.voiceLang) $('voiceLang').value=D.voiceLang;
-  if(D.store) $('brand').textContent=D.store;
-  bindCalc(); render();
-})();
+$('camBtn').onclick=function(){if(!secure||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('fileIn').setAttribute('capture','environment');$('fileIn').click();note($('photoMsg'),'Opening your phone camera app.','');return;}$('mCamera').classList.add('on');note($('camMsg'),'Starting the camera...','');$('camMsg').innerHTML='<span class="spin"></span>Starting the camera...';navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false}).then(function(st){camStream=st;var v=$('camVideo');v.srcObject=st;var go=function(){v.play().then(function(){note($('camMsg'),'Camera is on. Point it at the receipt.','');}).catch(function(){note($('camMsg'),'Tap the picture once to start it.','');});};if(v.readyState>=1)go();else v.onloadedmetadata=go;}).catch(function(err){closeCam();$('fileIn').setAttribute('capture','environment');$('fileIn').click();note($('photoMsg'),camError(err)+' Opening your phone camera app instead.','');});};
+function camError(err){var n=(err&&err.name)||'';if(location.protocol==='file:')return'The camera only works from a web address. Open the app from your github.io link, not from a downloaded file.';if(n==='NotAllowedError')return'The camera is blocked. Tap the lock icon next to the web address, allow Camera, then try again.';if(n==='NotFoundError'||n==='OverconstrainedError')return'No camera found on this device. Use Choose from gallery instead.';if(n==='NotReadableError')return'Another app is already using the camera. Close it and try again.';return'The camera did not open. '+((err&&err.message)||n);}
+function closeCam(){if(camStream){camStream.getTracks().forEach(function(t){t.stop();});camStream=null;}var v=$('camVideo');v.pause();v.srcObject=null;$('camMsg').textContent='';$('mCamera').classList.remove('on');}
+$('camClose').onclick=closeCam;$('camVideo').onclick=function(){$('camVideo').play().catch(function(){});};
+$('camSnap').onclick=function(){var v=$('camVideo');if(!v.videoWidth){note($('camMsg'),'The picture has not started yet. Wait a moment, or tap the black area once.','err');return;}var c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);shrink(c.toDataURL('image/jpeg',0.9)).then(function(u){D.photos=(D.photos||[]).concat([{date:today(),url:u}]);closeCam();note($('photoMsg'),'Photo saved.','ok');save();});};
+function findUtang(name){var n=name.trim().toUpperCase();return D.utang.filter(function(u){return u.name===n;})[0];}
+function writeUtang(sign){var n=$('uName').value.trim();if(!n){note($('uMsg'),'Enter the name.','err');return;}var a=Number($('uAmt').value)||0;if(a<=0){note($('uMsg'),'Enter the amount.','err');return;}var u=findUtang(n);if(!u){u={id:'u'+Date.now(),name:n.toUpperCase(),lines:[]};D.utang.push(u);}u.lines.push({date:today(),item:(sign<0?'Bayad':($('uItem').value.trim()||'Utang')),amount:sign*a});$('uItem').value='';$('uAmt').value='';note($('uMsg'),u.name+(sign<0?' paid '+P(a)+'. ':' now owes ')+(sign<0?'Balance now '+P(utangOf(u))+'.':P(utangOf(u))+'.'),'ok');save();}
+$('uCharge').onclick=function(){writeUtang(1);};$('uPay').onclick=function(){writeUtang(-1);};
+function rUtang(){var t=utangTotal();$('uTotal').textContent=P(t);var owing=D.utang.filter(function(u){return utangOf(u)>0;}).length;$('uSub').textContent=owing?(owing+(owing===1?' person owes you':' people owe you')):'Nobody owes you yet';$('utanglist').innerHTML=D.utang.map(function(u){return'<option value="'+esc(u.name)+'">';}).join('');var box=$('uList');box.innerHTML='';D.utang.slice().sort(function(a,b){return utangOf(b)-utangOf(a);}).forEach(function(u){if(editUtang===u.id){box.appendChild(utangEditor(u));return;}var bal=utangOf(u),last=(u.lines||[]).length?u.lines[u.lines.length-1]:null;box.appendChild(rowEl(u.name,last?('last '+dshow(last.date)+'   \u00B7   '+u.lines.length+' lines'):'no lines yet',P(bal),bal>0?'red':'gre',[{label:(openUtang===u.id?'Close':'Open'),keep:true,fn:function(){openUtang=(openUtang===u.id?null:u.id);render();}},{label:'Edit',fn:function(){editUtang=u.id;render();}},{label:'Delete',danger:true,fn:function(){if(confirm('Remove '+u.name+' from the app? Your paper book is not affected.')){D.utang=D.utang.filter(function(x){return x.id!==u.id;});openUtang=null;save();}}}]));if(openUtang===u.id)box.appendChild(utangLines(u));});if(!box.children.length)box.innerHTML='<div class="empty">Nobody owes you yet.</div>';}
+function utangLines(u){var d=document.createElement('div');d.className='sub-open';(u.lines||[]).slice().reverse().forEach(function(l){d.appendChild(rowEl((Number(l.amount)<0?'Bayad':(l.item||'Utang')),dshow(l.date),(Number(l.amount)<0?'-':'')+P(Math.abs(Number(l.amount)||0)),Number(l.amount)<0?'gre':'',[{label:'Delete',danger:true,fn:function(){if(confirm('Delete this line?')){u.lines=u.lines.filter(function(y){return y!==l;});save();}}}],true));});if(!(u.lines||[]).length)d.innerHTML='<div class="empty">No lines yet.</div>';return d;}
+function utangEditor(u){var d=document.createElement('div');d.className='editbox';var t=document.createElement('div');t.className='hint';t.textContent='Editing '+u.name;var fn=fieldEl('Name','',u.name);var fb=fieldEl('Balance they owe now','this replaces all the lines with one starting balance',utangOf(u),'number');var ok=document.createElement('button');ok.className='btn go';ok.textContent='Save changes';ok.onclick=function(){u.name=(fn.input.value.trim()||u.name).toUpperCase();var b=Number(fb.input.value)||0;if(b!==utangOf(u))u.lines=[{date:today(),item:'Starting balance',amount:b}];editUtang=null;save();};var no=document.createElement('button');no.className='btn gh';no.textContent='Cancel';no.onclick=function(){editUtang=null;render();};[t,fn,fb,ok,no].forEach(function(e){d.appendChild(e);});return d;}
+$('uCopy').onclick=function(){var lines=D.utang.filter(function(u){return utangOf(u)!==0;}).sort(function(a,b){return utangOf(b)-utangOf(a);}).map(function(u){return u.name+' - '+utangOf(u);});if(!lines.length){note($('uMsg'),'Nothing to copy yet.','err');return;}var txt='UTANG '+today()+'\n'+lines.join('\n')+'\nTOTAL '+utangTotal();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){note($('uMsg'),'Copied. Paste it in your message.','ok');}).catch(function(){window.prompt('Copy this:',txt);});}else window.prompt('Copy this:',txt);};
+var DENOMS=[1000,500,200,100,50,20,10,5,1];var WALLETS=['GCash','Maya','GoTyme','Wise'];
+function denomTotal(){var s=DENOMS.reduce(function(t,d){var el=document.querySelector('#denomList input[data-den="'+d+'"]');return t+d*(el?(Number(el.value)||0):0);},0);WALLETS.forEach(function(w){var el=document.querySelector('#walletList input[data-wal="'+w+'"]');s+=el?(Number(el.value)||0):0;});return s;}
+function billsTotal(bills){return DENOMS.reduce(function(s,d){return s+d*(bills&&bills[d]||0);},0);}function walletsTotal(w){return WALLETS.reduce(function(s,k){return s+(w&&Number(w[k])||0);},0);}
+function openCashCount(){var box=$('denomList');box.innerHTML='';var last=lastDay()||{};var saved=last.bills||{},savedW=last.wallets||{};var upd=function(){$('denomTotal').innerHTML='Total counted: <b>'+P(denomTotal())+'</b>';};DENOMS.forEach(function(d){var row=document.createElement('div');row.className='den';var lab=document.createElement('div');lab.className='d';lab.textContent='\u20B1'+d.toLocaleString();var inp=document.createElement('input');inp.type='number';inp.inputMode='numeric';inp.placeholder='0';inp.dataset.den=d;inp.setAttribute('aria-label','\u20B1'+d+' pieces');if(saved[d])inp.value=saved[d];var x=document.createElement('div');x.className='x';x.textContent=saved[d]?('= '+P(d*saved[d])):'';inp.oninput=function(){x.textContent=(Number(inp.value)||0)?('= '+P(d*(Number(inp.value)||0))):'';upd();};row.appendChild(lab);row.appendChild(inp);row.appendChild(x);box.appendChild(row);});var wbox=$('walletList');wbox.innerHTML='';WALLETS.forEach(function(w){var row=document.createElement('div');row.className='den';var lab=document.createElement('div');lab.className='d';lab.style.flexBasis='90px';lab.style.fontFamily='inherit';lab.style.fontSize='14px';lab.textContent=w;var inp=document.createElement('input');inp.type='number';inp.inputMode='decimal';inp.placeholder='0';inp.dataset.wal=w;inp.style.flex='1';inp.setAttribute('aria-label',w+' balance');if(savedW[w])inp.value=savedW[w];var x=document.createElement('div');x.className='x';x.style.flex='0 0 20px';x.textContent='';inp.oninput=upd;row.appendChild(lab);row.appendChild(inp);row.appendChild(x);wbox.appendChild(row);});upd();$('mCash').classList.add('on');var first=box.querySelector('input');if(first)first.focus();}
+$('cashHero').onclick=openCashCount;$('cashHero').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openCashCount();}};$('denomClose').onclick=function(){$('mCash').classList.remove('on');};
+$('denomSave').onclick=function(){var bills={},wallets={};DENOMS.forEach(function(d){var el=document.querySelector('#denomList input[data-den="'+d+'"]');var n=Number(el&&el.value)||0;if(n)bills[d]=n;});WALLETS.forEach(function(w){var el=document.querySelector('#walletList input[data-wal="'+w+'"]');var n=Number(el&&el.value)||0;if(n)wallets[w]=n;});var total=billsTotal(bills)+walletsTotal(wallets);var d=today(),ex=D.days.filter(function(x){return x.date===d;})[0];if(!ex){ex={date:d,sales:0,cash:0};D.days.push(ex);}ex.cash=total;ex.bills=bills;ex.wallets=wallets;D.days.sort(function(a,b){return a.date<b.date?-1:1;});$('mCash').classList.remove('on');note($('dayMsg'),'Money on hand is now '+P(total)+(walletsTotal(wallets)?' ('+P(billsTotal(bills))+' cash, '+P(walletsTotal(wallets))+' in apps).':'.'),'ok');save();};
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,micNow=null;var secure=(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
+function keyboardFallback(input,msgId,lead){if(input)input.focus();note($(msgId),(lead?lead+' ':'')+'Use the microphone key on your keyboard instead. Tap the box, then tap the microphone next to the space bar and talk.','err');}
+function voiceLang(){var s=$('voiceLang');return(s&&s.value)||'fil-PH';}function firstNumber(t){var m=String(t).replace(/,/g,'').match(/-?\d+(?:\.\d+)?/);return m?m[0]:'';}
+function startMic(btn){var input=$(btn.dataset.mic),msgId=btn.dataset.msg,isNum=(btn.dataset.num==='1');if(micNow&&rec){rec.stop();return;}if(!SR){keyboardFallback(input,msgId,'This browser has no voice typing.');return;}if(!secure){keyboardFallback(input,msgId,'Voice typing needs the app opened from your github.io link, not from a downloaded file.');return;}rec=new SR();rec.lang=voiceLang();rec.interimResults=true;rec.continuous=false;var heard='',failed=false;micNow=btn;rec.onstart=function(){btn.classList.add('live');btn.textContent='STOP';$(msgId).className='status';$(msgId).innerHTML='<span class="spin"></span>Listening. Speak now.';};rec.onresult=function(e){var interim='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)heard+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript;}var txt=(heard+interim).trim();input.value=isNum?firstNumber(txt):txt;input.dispatchEvent(new Event('input',{bubbles:true}));};rec.onerror=function(e){failed=true;if(e.error==='not-allowed'||e.error==='service-not-allowed')keyboardFallback(input,msgId,'The microphone is blocked for this site. Tap the lock icon next to the web address and allow Microphone, or skip it:');else if(e.error==='audio-capture')keyboardFallback(input,msgId,'No microphone found here.');else if(e.error==='network')keyboardFallback(input,msgId,'Voice typing needs a signal. It does not work offline.');else if(e.error==='language-not-supported')keyboardFallback(input,msgId,'That language is not available in this browser. Change it in Settings.');else if(e.error==='no-speech')note($(msgId),'Nothing was heard. Press MIC and talk closer to the phone.','err');else if(e.error!=='aborted')keyboardFallback(input,msgId,'Voice stopped.');};rec.onend=function(){micNow=null;btn.classList.remove('live');btn.textContent='MIC';if(failed)return;if(input.value.trim())note($(msgId),'Check the words, then save.','ok');else note($(msgId),'Nothing was heard. Press MIC and talk closer to the phone.','err');};try{rec.start();}catch(err){micNow=null;keyboardFallback(input,msgId,'Could not start the microphone.');}}
+Array.prototype.forEach.call(document.querySelectorAll('button.mic'),function(b){b.onclick=function(){startMic(b);};});
+$('gear').onclick=function(){$('mSettings').classList.add('on');};$('closeSettings').onclick=function(){$('mSettings').classList.remove('on');};$('storeName').onchange=function(){D.store=$('storeName').value.trim();$('brand').textContent=D.store||'Listahan';save();};$('voiceLang').onchange=function(){D.voiceLang=$('voiceLang').value;save();};
+$('backup').onclick=function(){var blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='listahan-backup-'+today()+'.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);note($('setMsg'),'Backup downloaded.','ok');};
+$('restore').onclick=function(){$('restoreFile').click();};$('restoreFile').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f)return;var r=new FileReader();r.onload=function(ev){try{var o=JSON.parse(ev.target.result);if(!o||!o.products){note($('setMsg'),'That file is not a Listahan backup.','err');return;}D=Object.assign({products:[],counts:[],buys:[],days:[],utang:[],notes:[],photos:[],store:''},o);note($('setMsg'),'Restored.','ok');save();}catch(err){note($('setMsg'),'That file could not be read.','err');}};r.readAsText(f);};
+$('wipe').onclick=function(){if(!confirm('Delete everything in the app? Your paper book is not affected.'))return;D={products:[],counts:[],buys:[],days:[],utang:[],notes:[],photos:[],store:''};editProd=editDay=editUtang=openUtang=null;note($('setMsg'),'Everything deleted.','ok');save();};
+Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(x){x.classList.toggle('on',x===b);});Array.prototype.forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id==='s-'+b.dataset.t);});window.scrollTo(0,0);};});
+Array.prototype.forEach.call(document.querySelectorAll('.modal'),function(m){m.addEventListener('click',function(e){if(e.target===m){if(m.id==='mCamera')closeCam();else m.classList.remove('on');}});});
+function importSalesLogbook(){fetch('data/majel-store-seed.json?v=20260810-3',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('sales');return r.json();}).then(function(seed){if(!seed||!Array.isArray(seed.days))return;var version=seed.version||'2026-08-10-logbook-v2';if(D.salesImportVersion===version)return;seed.days.forEach(function(s){if(!s||!s.date)return;var ex=D.days.filter(function(d){return d.date===s.date;})[0];if(ex)ex.sales=Number(s.sales)||0;else D.days.push({date:s.date,sales:Number(s.sales)||0,cash:null});});D.days.sort(function(a,b){return a.date<b.date?-1:1;});D.salesImportVersion=version;S.set('listahan.v3',JSON.stringify(D));render();}).catch(function(){});}
+(function boot(){var raw=S.get('listahan.v3');if(raw){try{D=Object.assign(D,JSON.parse(raw));}catch(e){}}else{var v2=S.get('listahan.v2'),v1=S.get('db'),o=null;try{o=JSON.parse(v2||v1||'null');}catch(e){}if(o){D.products=(o.products||[]).map(function(p){return{id:p.id,name:p.name,unit:p.unit||'piece',qty:Number(p.qty)||1,cost:Number(p.cost)||0,price:Number(p.price)||0};});D.counts=o.counts||o.count||[];D.buys=o.buys||[];D.days=(o.cash||[]).map(function(x){return{date:x.date,sales:0,cash:Number(x.amt)||0};});D.notes=(o.notes||o.entries||[]).filter(function(e){return e&&e.text&&!/^error:/i.test(e.text);});D.photos=o.photos||[];D.store=o.store||'';}}if(!D.photos)D.photos=[];if(!D.utang)D.utang=[];D.notes=(D.notes||[]).filter(function(e){return e&&e.text&&!/^error:/i.test(e.text);});$('storeName').value=D.store||'';if(D.voiceLang)$('voiceLang').value=D.voiceLang;if(D.store)$('brand').textContent=D.store;bindCalc();render();importSalesLogbook();})();
 </script>
 </body>
 </html>
